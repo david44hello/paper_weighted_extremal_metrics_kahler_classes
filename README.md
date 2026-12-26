@@ -14,18 +14,21 @@ We prove, for arbitrary smooth positive weights, that a real Kähler class on a 
 
 - `paper/weighted_extremal_metrics_kahler_classes_v1.pdf`: the paper (v1, 29 pages).
 - `paper/weighted_extremal_metrics_kahler_classes_v1.tex`: its LaTeX source.
+- `lean/`: the Lean 4 statements, proofs, and verification instructions. Start with the [Lean guide](lean/README.md).
 - `SHA256SUMS`: checksums of the files.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files (`lean/`): Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0 (see [`LICENSE-APACHE`](LICENSE-APACHE)). Files under `lean/WeightedYTD/Library/` are shortened copies from public libraries and keep the notices of their authors.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 07:09:18 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981660** (`2026-12-26 07:36:36 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_weighted_extremal_metrics_kahler_classes/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_weighted_extremal_metrics_kahler_classes/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 07:09:18 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981660** (`2026-12-26 07:36:36 UTC`)
+- **`v1_lean`** — [`timestamps/v1_lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_weighted_extremal_metrics_kahler_classes/blob/main/timestamps/v1_lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1_lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_weighted_extremal_metrics_kahler_classes/blob/main/timestamps/v1_lean/SHA256SUMS.txt) (776 files: lean/) | RFC 3161 (DigiCert): `2026-12-26 18:38:50 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-26 18:38 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "WeightedYTD.Paper.Final",
+  "definition_names": [],
+  "theorem_names": [
+    "WeightedYTD.theorem_1_1_threshold",
+    "WeightedYTD.theorem_1_1_existence",
+    "WeightedYTD.theorem_1_1_reducedJ",
+    "WeightedYTD.theorem_1_1_reducedJ_smoothRay",
+    "WeightedYTD.theorem_1_1_limits",
+    "WeightedYTD.theorem_4_1_approximation",
+    "WeightedYTD.lemma_4_5_vertices",
+    "WeightedYTD.proposition_5_2_transfer",
+    "WeightedYTD.corollary_1_2_extremal",
+    "WeightedYTD.corollary_1_2_constant"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
