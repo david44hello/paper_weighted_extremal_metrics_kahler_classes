@@ -1,17 +1,21 @@
-
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype,booktabs,enumitem}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype,booktabs,enumitem,graphicx}
 \usepackage[letterpaper,margin=1in]{geometry}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
 \emergencystretch=1.5em
 \raggedbottom
+
 \hypersetup{
-  pdftitle={Uniform Stability Decides Which Kähler Classes Carry Weighted Extremal Metrics},
+  pdftitle={The Uniform Weighted Yau-Tian-Donaldson Conjecture Holds for All Real Kahler Classes on Compact Manifolds},
   pdfauthor={Dave Goel}
 }
 
@@ -22,6 +26,7 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Open Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -47,14 +52,15 @@
 \newcommand{\tlie}{\mathfrak t}
 \newcommand{\tests}{\mathscr D}
 
-\title[Uniform Stability and Weighted Extremal Metrics]{Uniform Stability Decides Which Kähler Classes Carry Weighted Extremal Metrics}
+\title[Uniform Weighted YTD for All Real K\"ahler Classes]{The Uniform Weighted Yau--Tian--Donaldson Conjecture Holds for All Real K\"ahler Classes on Compact Manifolds}
 \author{Dave Goel}
 \subjclass[2020]{Primary 32Q26; Secondary 53C55, 32W20, 32P05}
-\keywords{weighted extremal metrics, constant scalar curvature Kähler metrics, Yau--Tian--Donaldson correspondence, uniform K-stability, test configurations, non-Archimedean Monge--Ampère measures, special Fujita approximation}
+\keywords{weighted extremal metrics, constant scalar curvature K\"ahler metrics, Yau--Tian--Donaldson conjecture, uniform K-stability, test configurations, non-Archimedean Monge--Amp\`ere measures, special Fujita approximation}
 
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
@@ -63,52 +69,39 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove, for arbitrary smooth positive weights, that a real Kähler class on a compact connected Kähler manifold of positive dimension contains a weighted extremal metric if and only if it is uniformly stable relative to a fixed maximal compact torus of reduced automorphisms. Stability means that one positive constant bounds the weighted Donaldson--Futaki invariant from below by the reduced norm on all test configurations that are smooth and Kähler, dominate the product, have reduced simple normal crossing central fiber, and carry the action of that torus. The class need not come from a projective embedding, and the manifold may have symmetries. The result includes Calabi's extremal metrics and metrics of constant scalar curvature. We also show that the optimal coercivity coefficient of the weighted Mabuchi functional, for the reduced $d_1$ distance, is the infimum of the corresponding slope quotients. The main new step is an equivariant approximation. Given an invariant weak geodesic ray from zero, normalized to have zero energy and of finite ordinary Mabuchi slope, we move the mass of its non-Archimedean Monge--Ampère measure to the vertices of one equivariant resolution for each positive integer $m$. The dual energy gap between the new measure and the potential of the ray is at most $(1+H)/m$, where $H$ is the entropy of the original measure. One sequence of positively time-rescaled configuration rays then recovers the slopes for all smooth balanced pairs of weights with positive first weight.\footnotemark[2]
+We prove the uniform weighted Yau--Tian--Donaldson conjecture for every real K\"ahler class on a compact connected K\"ahler manifold of positive dimension. Earlier results required either a polarized class or no continuous symmetries; we remove both restrictions and allow arbitrary smooth positive weights $v,w$ on the moment polytope. Fix a maximal compact torus $T$ of reduced automorphisms. We show that a real K\"ahler class admits a $(v,w)$-extremal metric if and only if a single positive constant bounds the weighted Donaldson--Futaki invariant from below by the reduced $d_1$-norm, or up to scaling by the reduced $J$-slope, across all smooth dominating $T$-equivariant K\"ahler test configurations with reduced simple normal crossing central fiber. Calabi's extremal metrics appear as a special case, and taking $v=1$ with constant scalar average yields the constant scalar curvature criterion without imposing vanishing of the Futaki character in advance. We also identify the reduced-$d_1$ coercivity threshold with the infimum of these slope quotients over positive-norm configurations. The proof combines equivariant barycentric vertex approximation with complementary-weight transfer.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/HVSQF.DQGGK}{mathpreprints.org/HVSQF.DQGGK} and \href{https://github.com/david44hello/paper_weighted_extremal_metrics_kahler_classes/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-26, 07:09 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25649160}{doi:10.5281/zenodo.25649160} (latest \href{https://doi.org/10.5281/zenodo.25649159}{25649159}) \textperiodcentered{} \href{https://github.com/david44hello/paper_weighted_extremal_metrics_kahler_classes/tree/v1}{GitHub v1}
-\item \textbf{2026-12-26, 20:40 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25665584}{doi:10.5281/zenodo.25665584} (latest \href{https://doi.org/10.5281/zenodo.25649159}{25649159}) \textperiodcentered{} \href{https://github.com/david44hello/paper_weighted_extremal_metrics_kahler_classes/tree/v2}{GitHub v2}
+\item \textbf{2026-12-26, 20:40 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25665584}{doi:10.5281/zenodo.25665584} \textperiodcentered{} \href{https://github.com/david44hello/paper_weighted_extremal_metrics_kahler_classes/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://hexagonmath.org/2612.08806}{Hexagon 2612.08806}
+\item \textbf{2026-12-29, 09:55 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25747769}{doi:10.5281/zenodo.25747769} \textperiodcentered{} \href{https://github.com/david44hello/paper_weighted_extremal_metrics_kahler_classes/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{\scriptsize\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_weighted_extremal_metrics_kahler_classes/tree/main/lean}}
+\footnotetext[2]{\raggedright\scriptsize\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_weighted_extremal_metrics_kahler_classes/tree/main/lean}}
 \setcounter{footnote}{2}
 
 \section{Introduction}
 
-The Yau--Tian--Donaldson problem asks whether degenerations of a compact
-K\"ahler manifold detect the existence of a canonical metric in a given
-K\"ahler class. We answer the uniform version of this question for weighted
-extremal metrics, in every real K\"ahler class, in the presence of
-symmetries, and for arbitrary smooth positive weights
-(Theorem~\ref{intro:main}).
+Ever since Calabi introduced extremal K\"ahler metrics~\cite{Cal82}, the search for canonical metrics in a fixed cohomology class has stood at the heart of complex geometry. In Problem~65 of his \emph{Open Problems in Geometry}~\cite{Yau93}, Yau asked whether geometric stability governs their existence. Tian~\cite{Tia97} and Donaldson~\cite{Don02} turned that question into the Yau--Tian--Donaldson conjecture, which relates nonlinear curvature equations to test configurations and the Donaldson--Futaki invariant (see the monograph~\cite{Sze14} and Boucksom's ICM survey~\cite{Bou19}). After Chen, Donaldson, and Sun~\cite{CDS15} and Tian~\cite{Tia15} settled the Fano K\"ahler--Einstein case, Lahdili~\cite{Lah} and Apostolov, Jubert, and Lahdili~\cite{AJL} framed the general problem through $(v,w)$-weighted extremal metrics. Under that single equation fall constant scalar curvature K\"ahler (cscK) metrics, Calabi extremal metrics, K\"ahler--Ricci solitons and $\mu$-cscK metrics, extremal Sasaki metrics, and conformally K\"ahler Einstein--Maxwell metrics.
 
-There are two difficulties. For an arbitrary real K\"ahler class one
-cannot use a sequence of tensor powers to produce the degenerations.
-If the manifold has symmetries, stability is tested modulo a torus,
-and the degenerations themselves must carry the torus action.
-A resolution of an arbitrary ideal need not carry that action.
+Here we prove the uniform weighted Yau--Tian--Donaldson conjecture for every real K\"ahler class on a compact connected K\"ahler manifold of positive dimension, with continuous symmetries and arbitrary smooth positive weights $v,w$ (Theorem~\ref{intro:main}). A generic K\"ahler class is transcendental and carries no ample line bundle, so projective embeddings are unavailable for constructing degenerations. Continuous automorphisms add a second constraint: we must test stability modulo a maximal compact torus $T$, and every test configuration must preserve the $T$-action. Weights $v$ that fail to be log-concave also arise naturally in practice, for example in extremal Sasaki geometry~\cite{JP}.
 
-Our main conclusions are the following.
-\begin{itemize}
-\item For a maximal compact torus of reduced automorphisms, uniform
-relative weighted stability characterizes existence of a weighted extremal
-metric. This includes Calabi extremal metrics. The ordinary tests
-for constant scalar curvature themselves detect the Futaki obstruction.
-\item We compute the sharp coercivity threshold in the distance on the
-quotient. Smooth dominating configurations with reduced simple normal
-crossing central fiber suffice even when the threshold is nonpositive.
-\item For each invariant ray from zero of finite Mabuchi slope, the
-same rescaled configuration rays work for every smooth balanced pair
-with positive first weight.
-\end{itemize}
-Throughout the paper geodesics and rays are understood in the weak
-plurisubharmonic sense. The length metric alone would allow other paths.
+\suppressfloats[t]
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{fig1_kahler_weight_phase.pdf}
+\caption{Previously known uniform weighted Yau--Tian--Donaldson criteria versus what this paper proves for smooth compact connected K\"ahler manifolds of positive dimension with continuous symmetries ($\dim T \ge 1$). Along a one-parameter ray $\alpha_t=\alpha_0+t\alpha_1$ ($t>0$, with linearly independent $\alpha_0,\alpha_1\in\mathcal C_X\cap H^2(X,\mathbb Q)$), rational $t\in\mathbb Q_{>0}$ represent polarized classes while irrational $t$ are transcendental, and $\kappa(v)=\min_\Delta \lambda_{\min}(-\nabla^2\log v)$ measures log-concavity on the moment polytope $\Delta$. Panels~(a)--(b) show the polarized criteria of~\cite{BJ,TruPolarized,JP}; Panel~(c) shows Theorem~\ref{intro:main}, covering all real classes (including non-projective manifolds) and all smooth positive weights $v,w$. (When $\Aut_r(X)=\{1\}$ and $v=w=1$, Trusiani~\cite{Tru} covers all real classes on $\kappa=0$.)}\label{fig:phase}
+\end{figure}
 
-\begin{table}[t]
+\begin{figure}[p!]
+\centering
+\includegraphics[width=\textwidth]{fig2_sharp_threshold_cone.pdf}
+\caption{Reduced-$d_1$ coercivity threshold in the $(N_T(U), F_{v,q})$ plane (with $q=w\ell_{v,w}$ and smooth positive weights $v,w$ on a compact connected K\"ahler manifold of positive dimension). Existence of a $(v,w)$-extremal metric is analytically equivalent to $\sigma_G(\cM_{v,q})>0$~\cite{AJL,DJL,JP}. Panel~(a): necessity gives $\sigma_G(\cM_{v,q})\le \inf_{\tests} F_{v,q}/N_T$, leaving an open gap between $\sigma_G$ and smooth equivariant tests; Liu~\cite{Liu} shows that pointwise $F_{v,q}>0$ with slopes tending to zero does not yield existence. Panel~(b): Theorem~\ref{intro:main} proves $\sigma_G(\cM_{v,q})=\inf_{\tests,\,N_T>0} F_{v,q}/N_T$ (empty infimum $+\infty$), and for finite $\sigma_G\in\R$, Proposition~\ref{tr:transfer} constructs rescaled equivariant tests converging to a minimizing unit ray $(1,\sigma_G)$.}\label{fig:threshold}
+\end{figure}
+
+\begin{table}[p!]
 \centering\small
-\caption{Existence of canonical metrics from uniform stability on test
-configurations. All these criteria are equivalences. The weights $v,w$ are
-smooth and positive.}\label{intro:table}
+\caption{Uniform stability criteria on test configurations ($X$ smooth compact connected K\"ahler, $\dim X\ge 1$; maximal torus $T\subset\Aut_r(X)$; smooth $v,w>0$, $q=w\ell_{v,w}$). Every row is an equivalence.}\label{intro:table}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Result & K\"ahler class & \begin{tabular}[b]{@{}l@{}}Continuous reduced\\ symmetries\end{tabular} & Metrics \\
@@ -123,65 +116,33 @@ Theorem~\ref{intro:main} & every real class & allowed & weighted extremal, all $
 \end{tabular}
 \end{table}
 
-\subsection*{What was known, and what is new}
-Table~\ref{intro:table} compares Theorem~\ref{intro:main} with the earlier
-criteria on test configurations. For transcendental classes,
-Mesquita-Piccione \cite{MP} constructed the
-non-Archimedean theory and related it to geodesic rays. Mesquita-Piccione
-and Witt Nystr\"om \cite{MW} established a Calabi--Yau theorem in this
-setting. Trusiani \cite{Tru} passed from big models to K\"ahler tests,
-proving the uniform correspondence with trivial reduced automorphism
-group. He proposes the study of automorphisms and weights on p.~3.
-In the polarized case,
-Boucksom--Jonsson \cite{BJ} develop both a metric theory of coercivity
-and a weighted non-Archimedean correspondence. We follow their
-orbit-distance and minimizing-ray arguments. Trusiani
-\cite[Theorem~C]{TruPolarized} relates weighted coercivity
-to uniform relative stability, and Jubert--Pan
-\cite[Corollary~C]{JP} state the polarized existence criterion
-for arbitrary smooth positive weights. Darvas and Zhang \cite{DZ}
-give correspondences for constant scalar curvature metrics
-in terms of quantized energies and of log discrepancy models.
+Figures~\ref{fig:phase} and~\ref{fig:threshold} and Table~\ref{intro:table} place Theorem~\ref{intro:main} alongside earlier stability criteria. Geometrically, a weighted extremal metric is a critical point of the weighted Mabuchi energy on the space of $T$-invariant K\"ahler potentials, and coercivity of this convex functional governs existence. A test configuration is a one-parameter equivariant degeneration of $(X,\alpha)$ over $\Pj^1$ whose asymptotic slope tests that coercivity. We establish three main conclusions.
+\begin{itemize}
+\item Fix a maximal compact torus $T$ of reduced automorphisms. A real K\"ahler class admits a $(v,w)$-extremal metric if and only if it is uniformly stable across all smooth dominating $T$-equivariant K\"ahler test configurations with reduced simple normal crossing central fiber. Calabi's extremal metrics are included, and in the constant scalar curvature case the test detects the Futaki obstruction automatically (Corollary~\ref{intro:cscK}).
+\item We compute the exact coercivity threshold $\sigma_G(\cM_{v,q})$ in the reduced $d_1$-distance on the quotient. Even when $\sigma_G(\cM_{v,q})\le 0$, smooth equivariant configurations with reduced central fiber realize this infimum.
+\item For any $T$-invariant weak geodesic ray from zero of finite ordinary Mabuchi slope, we construct a single sequence of positively time-rescaled equivariant configuration rays whose slopes recover those of every smooth balanced weight pair with positive first weight at once (Proposition~\ref{tr:transfer}).
+\end{itemize}
+Throughout the paper, we work with weak plurisubharmonic geodesics and rays rather than arbitrary length-metric paths.
 
-The analytic criterion in terms of coercivity is known.
-Existence implies coercivity by Apostolov--Jubert--Lahdili \cite{AJL}.
-The converse is due to Di Nezza--Jubert--Lahdili \cite{DJLI,DJL} and
-Han--Liu \cite{HL} for a log-concave first weight, and to Jubert--Pan
-\cite{JP} in general. In Section~\ref{tr:analytic}
-we write out the continuity argument in the normalization used
-here, including a gradient estimate for unrestricted positive weights.
-The test below uses the weighted invariant of Lahdili \cite{Lah} and
-Apostolov--Jubert--Lahdili \cite{AJL}. The uniform lower bound is essential
-to the statement. Ordinary K-polystability alone does not suffice for
-constant scalar curvature. Liu \cite{Liu} constructs a K-polystable
-polarized fivefold admitting no constant scalar curvature K\"ahler metric.
+\subsection*{Context and main new ideas}
 
-The main step is the equivariant approximation in
-Theorem~\ref{app:approx}. Its outline is that of
-\cite[Theorem~9.2.1]{MW}. One approximates the non-Archimedean
-Monge--Amp\`ere measure in entropy by measures on dual complexes, inverts
-the Monge--Amp\`ere operator, and passes to envelopes of model functions.
-From there Trusiani's special Fujita approximation \cite{Tru} leads to
-K\"ahler configurations. Two steps are new.
+For transcendental classes, Dervan and Ross~\cite{DR17} and Sj\"ostr\"om Dyrefelt~\cite{SD} first formulated generalized K-stability and showed that a cscK metric implies stability. Mesquita-Piccione~\cite{MP} then built the non-Archimedean pluripotential framework for arbitrary real K\"ahler classes, and Mesquita-Piccione and Witt Nystr\"om~\cite{MW} proved the transcendental non-Archimedean Calabi--Yau theorem, carrying over the polarized variational program of Berman, Boucksom, and Jonsson~\cite{BBJ} and Chi Li~\cite{Li}. Trusiani~\cite{Tru} established special K\"ahler Fujita approximations for big cohomology classes and settled the uniform transcendental conjecture when the connected linear automorphism group is trivial; on p.~3 of~\cite{Tru}, he noted that the extension to symmetries and weights remained open.
 
-First, our approximation of the measure respects the torus action.
-We choose a resolution
-of one invariant multiplier ideal for each integer $m$. We move the mass of the
-non-Archimedean Monge--Amp\`ere measure to the vertices of this model
-by barycentric interpolation. For the original potential $\phi$
-and the resulting vertex measure $\nu_m$, Lemma~\ref{app:vertex}
-bounds the dual energy gap $J_\alpha(\nu_m,\phi)$ by
-$(1+H)/m$, where $H$ is the entropy of the original measure.
-The entropy itself converges by lower semicontinuity and a separate
-upper bound. Thus we do not
-need equivariant models to be cofinal among all models, nor any
-control of the entropy of the ideal's own Monge--Amp\`ere measure.
+For polarized classes, Boucksom and Jonsson~\cite{BJ} built both the metric theory of orbit coercivity and a weighted non-Archimedean correspondence. Trusiani~\cite[Theorem~C]{TruPolarized} linked weighted coercivity to uniform relative stability, and Jubert and Pan~\cite[Corollary~C]{JP} proved the polarized existence criterion for arbitrary smooth positive weights. For cscK metrics, Darvas and Zhang~\cite{DZ} also established quantized-energy and log-discrepancy correspondences. On the analytic side, existence implies coercivity by~\cite{AJL}. Building on the a priori estimates of Chen and Cheng~\cite{CC21a,CC21b,CC}, Di Nezza, Jubert, and Lahdili~\cite{DJLI,DJL} and Han and Liu~\cite{HL} proved the converse for log-concave first weights, and Jubert and Pan~\cite{JP} removed log-concavity. One cannot weaken the uniform lower bound in Theorem~\ref{intro:main} to pointwise positivity, since Liu~\cite{Liu} constructed a K-polystable polarized fivefold with no cscK metric.
 
-Second, the convergence of ordinary slopes transfers to all weights along
-the same sequence. Proposition~\ref{tr:transfer} uses two lower
-semicontinuity inequalities whose sum is an equality.
+Our main technical step is the equivariant approximation in Theorem~\ref{app:approx}. We follow the overall route of~\cite[Theorem~9.2.1]{MW}: we approximate the non-Archimedean Monge--Amp\`ere measure in entropy, invert the Monge--Amp\`ere operator, pass to model envelopes, and apply Trusiani's special Fujita approximation~\cite{Tru}. Two new ingredients handle continuous symmetries and arbitrary weights.
 
-\subsection{Weights, potentials and configurations}
+First, we preserve the torus action at every stage without assuming that equivariant models are cofinal among all models. For each integer $m\ge 1$, we take a functorial $T$-equivariant log resolution $Y_m$ of the single invariant multiplier ideal $\mathfrak a_m=\mathcal J(m\mathcal U)$, and we push the mass of $\mu=\MA_\alpha(\phi)$ directly onto the vertices of $\Delta(Y_m)$ by barycentric interpolation (Lemma~\ref{app:vertex} and Figure~\ref{fig:barycentric}). We thereby obtain the explicit dual-energy bound
+\[
+ J_\alpha(\nu_m,\phi)\le \frac{H_\alpha(\phi)+1}{m},
+ \qquad
+ \int A\,d\nu_m\le H_\alpha(\phi),
+\]
+where $H_\alpha(\phi)$ is the entropy of $\mu$. In particular, we never have to control the entropy of the multiplier ideal's own Monge--Amp\`ere measure.
+
+Second, after equivariant semistable reduction, we pass convergence of the ordinary Mabuchi slope to every smooth balanced pair $(v',q')$ with $v'>0$ along the exact same rescaled sequence (Proposition~\ref{tr:transfer}). Choosing $b>\max_\Delta v'$, we split $b\cM_{1,\bar R}=\cM_{v',q'}+\cM_{b-v',b\bar R-q'}$. Both weighted slopes are lower semicontinuous and their sum converges, so each slope converges on its own.
+
+\subsection{Weights, potentials and configurations}\label{sec:setup}
 Let $X$ be a compact connected K\"ahler manifold of complex dimension
 $n\ge1$, $\alpha$ a K\"ahler class, and $T$ a maximal compact torus
 in the reduced automorphism group $\Aut_r(X)$, the identity component of the group of
@@ -211,7 +172,7 @@ These equations are independent of the representative by the weighted
 Futaki identity \cite[\S1]{AJL}. The weighted Gram form on affine
 functions is positive definite by effectiveness of $T$ and $w>0$.
 A $(v,w)$-extremal metric is a smooth invariant $\beta\in\alpha$ with
-$\Scal_v(\beta)=q(m_\beta)$. For a general signed $q$, call $(v,q)$
+$\Scal_v(\beta)=q(m_\beta)$. Special cases include constant scalar curvature metrics ($v=1$, $q=\bar R$), Calabi extremal metrics ($v=w=1$), K\"ahler--Ricci solitons and $\mu$-cscK metrics ($v=e^\ell$ with $\ell$ affine), and non-log-concave extremal Sasaki or scalar-flat cone weights ($v=\ell^{-n-1}$, $w=\ell^{-n-3}$, cf.~\cite{AJL,JP}). For a general signed $q$, call $(v,q)$
 \emph{balanced} if \eqref{intro:balance} holds for $a=1$.
 
 Put $V=\int_X\omega^n$, $\dd^c=i(\bar\partial-\partial)/(2\pi)$,
@@ -259,12 +220,11 @@ bounded distance to a smooth compatible ray see \cite[\S4]{SD}.
 For an invariant K\"ahler form $\Omega\in\cA$, with moment map
 $m_\Omega$ normalized on the general fiber as above, the weighted
 Donaldson--Futaki invariant is
-\[
+\begin{equation}\label{sl:futaki}
  F_{v,q}(\cX,\cA)=
  -\int_{\cX}\big(\Scal_v(\Omega)-q(m_\Omega)\big)\Omega^{[n+1]}
- +8\pi\int_X v(m_\omega)\omega^{[n]} ,
-\]
-see \eqref{sl:futaki}. Define
+ +8\pi\int_X v(m_\omega)\omega^{[n]} .
+\end{equation} Define
 \[
  N_T(U)=\lim_{s\to\infty}\frac{d_G(U_s)}s,\qquad
  \sigma_G(F)=\sup\{\lambda\in\R:\ \exists C\in\R,\ 
@@ -298,8 +258,12 @@ need not be separately imposed.
 \end{corollary}
 
 The test with $q=\bar R$ uses a balanced pair, even before one has
-established the other affine moment equations. The proofs of the theorem
-and corollary are given in Section~\ref{tr:finish}.
+established the other affine moment equations. The proofs of Theorem~\ref{intro:main} and Corollary~\ref{intro:cscK} conclude in Section~\ref{tr:finish}.
+
+\paragraph{Overview and organization of the paper.}
+The argument proceeds in four stages. When $\sigma_G(\cM_{v,q})$ is finite, compactness in the reduced $d_1$-geometry produces a unit-speed $T$-invariant minimizing geodesic ray $U$ whose slope equals $\sigma_G(\cM_{v,q})$ (Section~\ref{tr:finish}). We then approximate $U$ in chordal distance and ordinary Mabuchi slope by smooth equivariant K\"ahler configurations, using barycentric vertex redistribution on functorial resolutions together with equivariant special Fujita approximation (Section~\ref{app:sec}, Theorem~\ref{app:approx}).
+
+Because the weighted slope identity of Section~\ref{sl:section} (Proposition~\ref{sl:weighted}) requires a reduced central fiber, we remove central-fiber multiplicities equivariantly via base change and unimodular triangulation (Section~\ref{sec:reduction}, Proposition~\ref{sl:reduction}). Complementary-weight additivity then transfers ordinary slope convergence to every smooth balanced pair $(v',q')$ with $v'>0$ along a single rescaled sequence (Section~\ref{tr:finish}, Proposition~\ref{tr:transfer}), yielding the sharp threshold identity and Theorem~\ref{intro:main}. Section~\ref{sec:discussion} records four open problems. We place auxiliary proofs in Appendices~\ref{appA:smooth}--\ref{appD:analytic}: boundary regularity and curvature pushforwards, normalized-lift and mixed-slope formulas, ordinary-density recovery, and the analytic continuity argument for $n\ge 2$ and curves.
 
 \subsection{The orbit norm at infinity}
 For two weak rays $U,W$ in $\mathcal E_0$ starting at zero put
@@ -410,13 +374,13 @@ on $\cX$ by Frankel's theorem. The normalized moment on one general
 fiber fixes the others by \cite[Lemma~8]{Lah}, or directly by the
 formula for $\Phi$ below. The moment map then has
 image $\Delta$ on the total space by density of the general fibers.
-Set
-\begin{equation}\label{sl:futaki}
+Recall from \eqref{sl:futaki} the weighted Donaldson--Futaki invariant
+\[
  F_{v,q}(\cX,\cA)=
  -\int_{\cX}\big(\Scal_v(\Omega)-q(m_\Omega)\big)\Omega^{[n+1]}
- +8\pi\int_X v(m_\omega)\omega^{[n]} .
-\end{equation}
-This is \cite[(21)]{AJL}. Here $q$ is the entire right hand side
+ +8\pi\int_X v(m_\omega)\omega^{[n]} ,
+\]
+which agrees with \cite[(21)]{AJL}. Here $q$ is the entire right hand side
 of the weighted scalar curvature equation, with the balancing condition
 $\int_X(\Scal_v(\omega)-q(m_\omega))\omega^{[n]}=0$.
 
@@ -467,9 +431,7 @@ following conversions.
 \]
 For $q=c_{v,w}(\alpha)w$ in Lahdili's notation, the real primitive $\mathfrak M_{v,q}$
 and the invariant \eqref{sl:futaki} are given by
-\cite[(14) and (29)]{Lah}, respectively. The angular factor $2\pi$
-relating the slope of this primitive to the invariant for a reduced
-fiber is computed below.
+\cite[(14) and (29)]{Lah}, respectively. We compute the angular factor $2\pi$ relating the slope of this primitive to the invariant for a reduced fiber in Appendix~\ref{appA:smooth}.
 
 For comparison, the operator in \cite[\S2.1]{SD} is
 $dd^c_{\rm SD}=i\partial\bar\partial/(2\pi)=\tfrac12 dd^c$.
@@ -496,125 +458,14 @@ fiber with bounded complex Hessian, and $0\le\omega_{U_s}\le C\Omega_\tau$
 on the fibers, by \cite[Definitions~4.3, 4.5 and Lemma~4.6]{SD}.
 Here and below $\omega_{B_s}$ means $\omega+dd^c B_s$.
 
-We give the boundary argument for this regularity, following
-\cite[pp.~12--13]{CTW2}. On $M_0=p^{-1}(\{|\tau|\le1\})$ the
-boundary is Levi-flat, locally given by $\operatorname{Re}\log\tau=0$.
-For the potential relative to $\Omega$ the boundary datum is
-$-2\pi\Phi$. Choose a smooth radial cutoff $0\le\chi\le1$ on the
-base supported in a collar of the circle and equal to one near it.
-Extend $h_0=-2\pi(\chi\circ p)\Phi$ by zero. On that collar the
-vertical restriction of $\Omega+dd^c h_0$ is a convex combination
-of $\Omega_\tau$ and $\omega$, hence uniformly positive. Thus
+We verify the boundary $C^{1,1}$ Dirichlet regularity of $U_s-P_s$, the dimension-one Chen--Tian identity, and the curvature pushforward computation in Appendix~\ref{appA:smooth}. Specifically, choose a circle-invariant form $\sigma$ on $\Pj^1$ with $\rho_\sigma=\sigma$ and $\int_{\Pj^1}\sigma=4\pi$, and set
 \[
- h_0+C(|p|^2-1)
-\]
-is a smooth strictly $\Omega$-psh extension for $C$ sufficiently
-large. Indeed the added form controls the transverse direction on
-the collar and is semipositive elsewhere, where the original form
-is $\Omega$. By \cite[Corollary~1.3]{CTW1} there is a unique
-$C^{1,1}$ solution $h$ of the homogeneous Dirichlet problem with
-$\Omega+dd^c h\ge0$ and these boundary values (the potential in
-the $i\partial\bar\partial$ convention is $h/\pi$).
-Uniqueness gives invariance. In the punctured product chart
-$2\pi\Phi+h$ induces the compatible weak geodesic from zero by
-\cite[Lemma~4.6 and Remark~4.7]{SD}. In particular the bound
-on the complex Hessian holds across the central fiber itself.
-
-We recall the curvature computation of \cite[Lemmas~9--11]{Lah}.
-For a form $\beta$ with moment map $m_\beta$ and a second equivariant
-form $(\theta,m_\theta)$ put
-\[
- L_v(\beta,\theta)=v(m_\beta)\theta\wedge\beta^{[m-1]}
-    +\langle dv(m_\beta),m_\theta\rangle\beta^{[m]}.
-\]
-This is the first variation of $v(m_\beta)\beta^{[m]}$ in that pair.
-Use the primitives $I_f,I_v^\theta$ vanishing at zero with differentials
-$\int_X\dot\varphi f(m_{\beta})\beta^{[n]}$ and
-$\int_X\dot\varphi L_v(\beta,\theta)$,
-respectively \cite[Definition~6.2]{AJL}. The Chen--Tian identity
-\cite[Theorem~5]{Lah} reads
-\[
- \mathfrak M_{v,q}=
- \int_X\log(\beta^n/\omega^n)v(m_{\beta})
-                       \beta^{[n]}
- -2 I_v^{\rho_\omega}+I_q .
-\]
-The Ricci moment in these formulas is $\frac12\Delta_\beta m_\beta$
-componentwise \cite[Lemma~5]{Lah}. To check the identity also in
-dimension one, put $l=\log(\beta^n/\omega^n)$ and $a=v(m_\beta)$.
-Then $\dot l=-\Delta_\beta\dot\varphi$ and the variation of
-$a\beta^{[n]}$ is $\operatorname{div}_\beta(a\nabla\dot\varphi)\beta^{[n]}$.
-After integration by parts the entropy variation pairs $\dot\varphi$
-with
-\[
- -\Delta_\beta a-a\Delta_\beta l+\langle da,dl\rangle_\beta .
-\]
-Now $dD^c l=-2(\rho_\beta-\rho_\omega)$ and
-$D^c l(\xi)=-2(m_{\rho_\beta}^\xi-m_{\rho_\omega}^\xi)$.
-Subtracting twice the twisted energy therefore leaves
-$-\Delta_\beta a-a\Scal(\beta)-\langle dv(m_\beta),\Delta_\beta m_\beta\rangle
-=-\Scal_v(\beta)$ by the chain rule, as required.
-
-Choose a circle-invariant form $\sigma$ on $\Pj^1$ with $\rho_\sigma=\sigma$ and
-$\int\sigma=4\pi$. In the entropy integral replace the logarithm by
-\[
- \Psi=\log\frac{\Omega^{n+1}}{\widehat\omega^n\wedge p^*\sigma}.
-\]
-Thus the full modified functional on the base is
-\[
+ \Psi=\log\frac{\Omega^{n+1}}{\widehat\omega^n\wedge p^*\sigma},
+ \qquad
  A(\tau)=\int_{\cX_\tau}\Psi\,v(m_\Omega)\Omega_\tau^{[n]}
-         -2I_v^{\rho_\omega}(\Phi_\tau)+I_q(\Phi_\tau),
- \qquad \Phi_\tau=\Phi|_{\cX_\tau}
+         -2I_v^{\rho_\omega}(\Phi_\tau)+I_q(\Phi_\tau).
 \]
-in the product chart. On the complement of $0$,
-\begin{equation}\label{sl:push}
- dD^c A=p_*\left[q(m_\Omega)\Omega^{[n+1]}
-              -2L_v(\Omega,\rho_\Omega-p^*\sigma)\right],
-\end{equation}
-with zero $T$-moment on $p^*\sigma$. To see this, first use
-$dD^c I_f(\Phi_\tau)=p_*(f(m_\Omega)\Omega^{[n+1]})$.
-Indeed along $\beta_t=\widehat\omega+t dD^c\Phi$ the derivative in $t$
-of the pushed-forward form is
-$dD^c p_*(\Phi f(m_{\beta_t})\beta_t^{[n]})$.
-This follows by the product rule and fiberwise Stokes, using
-$dm_{\beta_t}^\xi=-\iota_\xi\beta_t$ and
-$\partial_t m_{\beta_t}^\xi=D^c\Phi(\xi)$, as in
-\cite[(33)--(35)]{Lah}. More explicitly,
-$D^c(f(m_{\beta_t}))\wedge\beta_t^{[n]}$ has zero fiber integral,
-since it vanishes on a $\beta_t$-horizontal lift together with
-$2n$ vertical vectors. Such a lift only requires the vertical block
-to be nondegenerate, including at $t=0$. The remaining cross term is
-\[
- d(f(m_{\beta_t}))\wedge D^c\Phi\wedge\beta_t^{[n]}
- =\partial_t(f(m_{\beta_t}))\,\beta_t^{[n+1]} .
-\]
-At $t=0$ the top power vanishes.
-Differentiating the identity for $I_v$ with respect to the reference
-pair in direction $(\rho_\omega,m_{\rho_\omega})$ gives the formula for
-$I_v^{\rho_\omega}$. Differentiating instead in $\Phi$ in direction
-$\Psi$ gives the formula for the modified entropy term. These variations
-are local over the punctured base and one may extend the smooth weights
-slightly beyond the polytope. In the latter
-derivative the variation of the equivariant pair is
-$-2(\rho_\Omega-p^*\sigma-\widehat{\rho_\omega})$, including the
-moment, by the Ricci transformation law. This proves \eqref{sl:push}.
-
-The radially symmetric function $A$ is smooth at infinity.
-Since $D^c\log|\tau|=d\arg\tau$ and the inner boundary is clockwise,
-Stokes gives
-\[
- \int_{|\tau|\ge e^{-s}}dD^c A=2\pi\,\frac{d}{ds}A(e^{-s}).
-\]
-The Green--Riesz step in \cite[p.~22, proof of Lemma~9]{Lah}
-is printed without the angular factor $2\pi$ required here.
-The limit of this integral is the integral on $\cX$
-of the smooth top form in \eqref{sl:push}. For any compact K\"ahler
-$m$-fold we have
-$\int\Scal_v(\beta)\beta^{[m]}=2\int L_v(\beta,\rho_\beta)$
-by the chain rule for $\Delta_\beta v(m_\beta)$ and integration.
-Also $p_*(v(m_\Omega)\Omega^{[n]})$ is the constant
-$\int_X v(m_\omega)\omega^{[n]}$ away from zero.
-Thus $2\pi A(e^{-s})/s$ tends to \eqref{sl:futaki}.
+By the pushforward identity~\eqref{sl:push} proved in Appendix~\ref{appA:smooth}, we have $2\pi A(e^{-s})/s\to F_{v,q}(\cX,\cA)$ as $s\to\infty$.
 
 \subsection{Multiplicity and the weak geodesic}
 \begin{proof}[Proof of Propositions~\ref{sl:ordinary} and \ref{sl:weighted}]
@@ -698,7 +549,9 @@ and \eqref{sl:defect}, so each is an equality. In particular for
 reduced central fiber this proves Proposition~\ref{sl:weighted}.
 \end{proof}
 
-\section{Equivariant reduction to a reduced central fiber}
+\section{Equivariant reduction to a reduced central fiber}\label{sec:reduction}
+
+The equivariant approximation in Section~\ref{app:sec} produces smooth K\"ahler test configurations whose central fibers may carry multiplicities $b_i>1$. Since Proposition~\ref{sl:weighted} requires a reduced central fiber to avoid a multiplicity defect, we now carry out semistable reduction equivariantly while keeping control of both chordal distance and ordinary Mabuchi slope.
 
 \begin{proposition}\label{sl:reduction}
 For a configuration as in Proposition~\ref{sl:ordinary}, there is an
@@ -769,15 +622,19 @@ crossings. They are simple since the components meeting in a chart
 have distinct vectors of orders on the original $E_i$, so two local
 branches cannot be parts of one component.
 
-Write $\mathcal I\mathcal O_Y=\mathcal O_Y(-F)$.
-Then $F$ is effective and vertical and $-F$ is relatively ample over
-$\cX$ by the tautological bundle of the blowup and finiteness of the
-normalizations and base change. Thus
-$\mathcal B_\epsilon=f^*\cA-\epsilon[F]$ is K\"ahler for small
-$\epsilon>0$. Indeed a metric with curvature positive on the kernels
-of $df$ is obtained from local relative projective embeddings and a
-partition of unity on the base applied to the logarithms of the
-metrics. Add a sufficiently large multiple of the pullback of $\Omega$.
+Write $f=\nu\circ\pi$, where $\nu\colon\widetilde\cX\to\cX$ is the
+finite normalized base change and $\pi\colon Y\to\widetilde\cX$ is the
+normalized blowup of $\nu^*\mathcal I$, with $\mathcal I\mathcal O_Y=\mathcal O_Y(-F)$.
+Since $\nu$ is a finite holomorphic map onto the K\"ahler manifold $\cX$,
+the pullback class $\nu^*\cA$ is K\"ahler on the normal analytic space
+$\widetilde\cX$ (and carries a $T\times S^1$-invariant K\"ahler metric
+by averaging over the compact tori). Because $F$ is effective and vertical
+and $-F$ is $\pi$-ample over $\widetilde\cX$, the class
+$\mathcal B_\epsilon=f^*\cA-\epsilon[F]=\pi^*(\nu^*\cA)-\epsilon[F]$ is
+K\"ahler on $Y$ for all sufficiently small $\epsilon>0$, obtained by
+adding a sufficiently large multiple of the pullback of a K\"ahler metric
+in $\nu^*\cA$ to a metric on $\mathcal O_Y(-F)$ whose curvature is positive
+along the fibers of $\pi$.
 Flatness over the smooth base curve follows from torsion freeness.
 
 For the new family we have
@@ -820,21 +677,7 @@ whose energy-normalized weak geodesic rays $U^j$ from $0$ satisfy
 \]
 \end{theorem}
 
-We use the transcendental theory of \cite{MP,MW}. In the polarized
-case Boucksom--Jonsson \cite[Proposition~7.14 and Lemmas~7.15--7.17]{BJ}
-approximate equivariant potentials in entropy by envelopes, first
-retracting weighted Monge--Amp\`ere measures to dual complexes.
-For real K\"ahler classes we follow the proof of
-\cite[Theorem~9.2.1]{MW} from entropy approximation of measures
-through inversion of the Monge--Amp\`ere operator to model envelopes.
-Here the approximating models must also carry the action. To avoid
-requiring a cofinal family of equivariant retractions, we take one
-equivariant resolution for each integer $m$ and redistribute mass
-directly to its vertices.
-One multiplier ideal controls the error $J_\alpha(\nu_m,\phi)$ in
-Lemma~\ref{app:vertex}. We never use the ideal's own Monge--Amp\`ere
-measure. We then adapt Trusiani's special K\"ahler Fujita
-approximation \cite{Tru} to the torus action.
+We work in the transcendental framework of \cite{MP,MW}. In the polarized setting, Boucksom and Jonsson \cite[Proposition~7.14 and Lemmas~7.15--7.17]{BJ} retract weighted Monge--Amp\`ere measures to dual complexes and approximate equivariant potentials in entropy by envelopes. For real K\"ahler classes, we adapt the route of \cite[Theorem~9.2.1]{MW}, passing from entropy approximation of measures through inversion of the Monge--Amp\`ere operator to model envelopes while keeping the $T$-action on every approximating model. Rather than assuming a cofinal family of equivariant retractions, we choose one equivariant resolution for each integer $m$ and push mass directly onto its vertices. A single multiplier ideal controls $J_\alpha(\nu_m,\phi)$ in Lemma~\ref{app:vertex}, so we never need the Monge--Amp\`ere measure of that ideal itself, and we then adapt Trusiani's special K\"ahler Fujita approximation \cite{Tru} equivariantly.
 
 \subsection{Valuations and the normalization of the slope inequality}
 Write $X^{\NA}$ for the non-Archimedean space of \cite{MP,MW}.
@@ -955,61 +798,6 @@ the corresponding constant to the non-Archimedean potential.
 The values in \eqref{app:mult} denoted by $\phi(v)$ extend uniquely
 to a non-Archimedean psh potential.
 \end{lemma}
-\begin{proof}
-We give details because a cutoff at $\log|\tau|$ as on p.~46 of
-\cite{MP} would truncate the limiting divisorial values at $-1$.
-Use instead the germ along the central fiber of
-\[
- V_L=\max\{\mathcal U,L\log|\tau|\},\qquad L=1,2,\ldots .
-\]
-This germ extends to a quasi-psh function on the compact product $P$ with
-$dd^c V_L\ge-\omega_X-b_L\sigma$, where $\omega_X$ is pulled back
-from $X$ and $\sigma$ is a fixed K\"ahler form pulled back from the base.
-Indeed take a further maximum on the unit disc with
-$(L+1)\log|\tau|+C_L$ for $C_L$ large. This changes nothing near zero
-and gives the smooth radial branch near the circle since
-$\mathcal U\le0$. Continue that branch smoothly outside, increasing
-$b_L$ if necessary. Only the germ is used in the ideal below.
-
-Set $\mathfrak b_L=\mathcal J(m V_L)$ with $m=2^L$ and put
-$\mathfrak b_L\mathcal O_Y=\mathcal O_Y(-B_L)$ on a log resolution
-by blowups over zero. The ideal is a unit off zero.
-By \cite[Lemma~4.3]{Tru} with fixed forms $\omega_X,\sigma$
-and coefficients $m,mb_L$, for a fixed positive integer $C$,
-\[
-  (m+C)\alpha_Y+(mb_L+C)[\sigma]_Y-[B_L]\quad\text{is nef}.
-\]
-Here we use $\omega_X+\sigma$ as background. In the squared-logarithm
-convention apply the regularization to $2mV_L$ so its ideal is
-$\mathfrak b_L$. The regularized current has the indicated lower
-bound up to the fixed loss $C(\omega_X+\sigma)$. After pulling back
-and removing its divisor one obtains a positive current with locally
-bounded potentials, which gives nefness. This last implication also
-follows by applying the same regularization to increasing multiples
-of a bounded potential. Their multiplier ideals are trivial, so the
-local logarithms are smooth and one can glue by a regularized maximum
-before dividing by the multiple.
-
-Thus $k_L(v)=-v(\mathfrak b_L)/(m+C)$ is a relatively nef model
-potential. It decreases with $L$, since
-$\mathfrak b_{L+1}\subset\mathfrak b_L^2$ by the ordering of the
-germs and \cite[Theorem~2.6(ii)]{DEL}. On divisorial points the
-estimate used in \eqref{app:mult}, applied to $V_L$, gives
-\[
- 0\le k_L(v)-\frac{m}{m+C}\max\{\phi(v),-L\}
-       \le\frac{A(v)+1}{m+C}.
-\]
-Consequently the decreasing limit gives exactly the required values.
-It is psh by \cite[Definitions~4.1.2 and 4.3.1]{MP}. Explicitly, on
-each resolution one can perturb $k_L$ uniformly by less than
-$2^{-L-3}$ to a relatively K\"ahler model potential with rational
-vertical coefficients by taking a rational convex combination
-with a relatively K\"ahler perturbation of $\alpha_Y$ by rational
-exceptional divisors. Adding $2^{-L}$ to the result
-keeps the sequence decreasing. The limit is finite at the trivial
-valuation. Uniqueness and comparison on divisorial points follow
-from \cite[Theorem~4.3.8]{MP}.
-\end{proof}
 
 \begin{lemma}\label{app:lift}
 Every non-Archimedean potential $\psi$ of finite energy has a largest
@@ -1026,99 +814,6 @@ vertical divisors. Their lifts $W^j$ decrease to $W$ with
  d_1(W^j_s,W_s)=s\big(E_\alpha(\psi_j)-E_\alpha(\psi)\big).
 \]
 \end{lemma}
-\begin{proof}
-First take a relatively K\"ahler model potential $f_D$ on $Y$.
-Choose $a$ so that $B+a[Y_0]$ is K\"ahler. For this shifted class
-use Section~\ref{sl:section} with smooth reference form $\Omega$,
-smooth ray $\widetilde P_s$ and weak ray
-$\widetilde W_s=\widetilde P_s+h|_{Y_\tau}$ with bounded correction
-$h$. Compatibility gives $\widetilde W^{\NA}=f_D+a$.
-The pushforward formula for $I_1$ in Section~\ref{sl:section} gives
-$dd^c E(\widetilde P_s)=p_*(\Omega^{n+1})/((n+1)V)$ off zero.
-Integration gives energy slope $E_\alpha(f_D)+a$ for $\widetilde P_s$,
-hence for $\widetilde W_s$ by bounded difference. Now put
-\[
- P_s=\widetilde P_s-as,\qquad W_s=\widetilde W_s-as .
-\]
-Then $W$ is a weak ray from zero with $W^{\NA}=f_D$, and affinity
-gives $E(W_s)=E(\widetilde W_s)-as=sE_\alpha(f_D)$.
-
-Suppose a weak ray $V'$ satisfies $(V')^{\NA}\le f_D$.
-We spell out the comparison behind \cite[Lemmas~4.4 and 4.6]{BBJ}
-and \cite[Proposition~2.7]{Berman} without a polarization.
-Choose $c$ so that $V'_s-cs$ extends as a psh potential relative
-to $\omega_X$ over zero. In the difference
-$V'_s-P_s=(V'_s-cs)-(\widetilde P_s-(a+c)s)$ the second term
-is locally $-\sum_i(d_i-cb_i)\log|z_i|$ plus a smooth function,
-where $z_i$ defines $E_i$.
-On the model the generic Lelong number of the shifted competitor
-along $E_i$ is at least $-d_i+c b_i$. Adding the divisor
-$D-cY_0$ to its pulled-back positive current therefore leaves a
-positive current by Siu decomposition. Equivalently $V'_s-P_s$
-extends as an $\Omega$-psh function over the central fiber, by
-the local logarithmic expression for $P_s$. Its boundary upper
-limit is at most that of $h$ since $V'_s\le C's$.
-For bounded pluripotential comparison take $b$ to be the maximum
-of the extended competitor and $h-1$. For $0<\delta<1$, put
-$b_\delta=(1-\delta)b-\delta C$ with $-C<\min h$.
-Then $\Omega+dd^c b_\delta\ge\delta\Omega$ and
-$k=\max\{h,b_\delta\}$ agrees with $h$ near the boundary.
-The bounded Bedford--Taylor products for $k$ and $h$ have the
-same total mass, zero, by integrating the difference of their
-top powers by parts with the compactly supported factor $k-h$.
-On $\{b_\delta>h\}$ plurifine locality gives
-$(\Omega+dd^c k)^{n+1}\ge\delta^{n+1}\Omega^{n+1}$.
-This set has zero volume and hence is empty by the submean
-inequality for local psh potentials and continuity of $h$.
-Letting $\delta$ decrease to zero yields $V'_s-P_s\le h$.
-Thus $V'\le W$, proving maximality and independence of $a$.
-In particular any weak ray has finite-energy non-Archimedean
-potential, since each relatively K\"ahler model majorant has energy at least
-the energy slope of that ray and $E_\alpha$ is the infimum of
-these energies \cite[\S1.3.7]{MW}.
-
-We record the strictness used in passing to the limit.
-If $a\ge b$ are finite-energy potentials of equal energy then
-\[
- 0\le E_\alpha(a)-E_\alpha(b)+\int(b-a)\,d\MA_\alpha(a)\le0 .
-\]
-This is the quasi-distance of $\MA_\alpha(a)$ from $\MA_\alpha(b)$
-by \cite[Proposition~2.3.5 and Theorem~5.1.2]{MW}. Hence $a,b$
-differ by a constant by \cite[Theorem~B]{MW}, and that constant
-is zero.
-
-Start with a decreasing net of relatively K\"ahler model potentials
-defining $\psi$. Its energies decrease to $E_\alpha(\psi)$.
-Indeed for any relatively K\"ahler model majorant $f$ and
-$\epsilon>0$ the net is eventually below $f+\epsilon$ by compactness.
-The same argument in each variable gives continuity of the mixed
-pairing for K\"ahler background classes along decreasing nets by
-monotonicity, the infimum in \cite[(4.4.1)]{MP} and continuity
-under constant translations.
-
-Select increasing indices with energies
-approaching the infimum. Approximate the selected functions from
-above by relatively K\"ahler model potentials with rational vertical
-divisors within $2^{-j-2}$ and add $2^{-j}$. This preserves decrease
-and energy convergence. The pointwise limit
-is at least $\psi$ and has the same energy, hence equals $\psi$ by
-strictness. This selection does not require countable cofinality.
-
-For each $j$ subtract the corresponding base shift $a_js$ from
-the ray constructed on the K\"ahler total space. The resulting rays
-$W^j$ are ordered by the model comparison. At each $s$
-the formula for the $d_1$ distance of ordered potentials
-\cite[Corollary~4.14, (46)]{Dar} makes them Cauchy with limit $W_s$
-of energy $sE_\alpha(\psi)$. The limit is the decreasing psh limit
-on each slice, by $d_1$ convergence in $L^1$. It is a weak ray by
-continuity of weak segments in the endpoints. By order,
-$W^{\NA}\le\psi_j$ for every $j$, while the finite-energy observation
-above gives $E_\alpha(W^{\NA})\ge E_\alpha(\psi)$.
-Strictness proves $W^{\NA}=\psi$. Every competitor is bounded by
-each $W^j$, proving maximality and the remaining assertions.
-In particular $W(\psi+c)_s=W(\psi)_s+cs$ since this translation
-identifies the two families of competitors.
-\end{proof}
 
 \begin{lemma}[Mixed slopes]\label{mix:slope}
 Let $W$ be the lift from zero of a finite-energy potential $\phi$
@@ -1144,145 +839,8 @@ Then
 \end{align}
 \end{lemma}
 
-\begin{proof}
-We prove the cases of the mixed slope formula
-\cite[Theorem~5.3.4]{MP} that we need, including the test with
-zero background class. For the polarized case compare
-\cite[Theorem~4.1]{Li} and \cite[Lemma~5.20]{BJ}. We use the smooth curvature on the model
-directly, without a size restriction on $L$.
 
-\emph{Model calculation.}
-First take $\phi=f_D$ with $\alpha_Y+D$ relatively K\"ahler on
-a smooth model $Y$. We may add a multiple of $Y_0$ to make the
-class K\"ahler. This adds a linear function to the ray, with no
-effect on \eqref{mix:measure}. Adding $cs$ adds
-$cnV^{-1}[\theta]\cdot\alpha^{n-1}$ to both sides of
-\eqref{mix:twist}. We undo each such shift before comparing lifts.
-Write $P_s$ for the compatible smooth ray of
-a K\"ahler representative $\Omega$ as in Section~\ref{sl:section}.
-On the general fibers $\omega_{P_s}=\Omega_\tau$.
-
-Use a common smooth resolution of the models of $D$ and $L$
-with simple normal crossings central support, pulling back all the
-data. If the central fiber there is $\sum b_i E_i$ and the
-pullback of $L$ is $\sum l_i E_i$, then $h_s/s$ is uniformly bounded
-for $s\ge1$ and tends locally uniformly to $l_i/b_i$ near the open
-part of $E_i$ as the fibers approach zero. Indeed, in monomial
-coordinates $s=-\sum b_i\log|z_i|$ and
-$h_s=-\sum l_i\log|z_i|+O(1)$. For any smooth $(n,n)$-form $\Lambda$
-on the resolution it follows that
-\[
- \lim_{s\to\infty}\int_{X_\tau}(h_s/s)\Lambda
-       =\sum_i l_i\int_{E_i}\Lambda ,
-\]
-where $X_\tau$ denotes the fiber. As in the proof of
-\eqref{sl:defect}, dominate by a smooth volume on the fibers
-and use convergence of the fiber cycles, since the limiting volume
-gives no mass to crossings. Taking $\Lambda=\Omega^n$ gives
-$L\cdot(\alpha_Y+D)^n$, computed upstairs. After division by $V$
-this is the right side of \eqref{mix:measure} by the model measure
-formula \cite[\S1.3]{MW}. Indeed components exceptional over $Y$
-have zero intersection with the pulled-back $n$-th power, and on
-the others $l_i=b_i f_L(v_i)$. Likewise $P_s$ is the analogous logarithm
-for $D$ up to a bounded term. Applying the same calculation to each
-summand yields, with $\theta$ pulled back from $X$,
-\[
- \lim_{s\to\infty}\frac{VQ_\theta(P_s)}s
- =[\theta]\cdot D\cdot\sum_{k=0}^{n-1}
-    (\alpha_Y+D)^k\alpha_Y^{n-1-k}
- =[\theta]\cdot(\alpha_Y+D)^n .
-\]
-Here $[\theta]\cdot\alpha_Y^n=0$.
-
-The change from $P_s$ to the compatible geodesic costs $O(1)$
-before division by $s$ in both calculations. For the first, integrate
-by parts, moving $dd^c$ onto $h_s$. The form $dd^c h_s$ on each fiber
-is bounded above and below by fixed multiples of the restriction
-of a K\"ahler form on the model of $L$ (passing to a K\"ahler
-resolution if needed). Its absolute mixed integrals against $n-1$
-positive factors in $\alpha$ are therefore uniformly bounded by
-cohomology. Use $\|W_s-P_s\|_\infty=O(1)$. For the second use
-$-C\omega\le\theta\le C\omega$ and the difference formula
-\begin{equation}\label{mix:diff}
- V(Q_\theta(v)-Q_\theta(u))
- =\int_X(v-u)\,\theta\wedge S,\qquad
- S=\sum_{i=0}^{n-1}\omega_u^i\wedge\omega_v^{n-1-i}.
-\end{equation}
-This is \cite[(19)]{BDL} in the units specified above.
-
-\emph{Uniform comparison.}
-Apply Lemma~\ref{app:lift} to $\psi=\phi$. Write
-$\phi_j\downarrow\phi$ for the relatively K\"ahler model majorants
-with rational vertical divisors and $W^j=W(\phi_j)$ for their lifts.
-For $s\ge1$ and $k\ge j$ put
-$u=W_s^k$, $v=W_s^j$, $w=v-u\ge0$, and
-$\delta_j=E_\alpha(\phi_j)-E_\alpha(\phi)$.
-Write $A=\omega_u$, $B=\omega_v$, and use $S$ from
-\eqref{mix:diff}. A common linear shift allows $u\le v\le0$
-by linear growth of $W^1$. It leaves the differences unchanged
-and $-E(u),-E(v)\le Cs$. By the energy difference formula,
-\[
- \int_X w\sum_{i=0}^n A^i\wedge B^{n-i}
-   =(n+1)V(E(v)-E(u))\le(n+1)Vs\delta_j .
-\]
-In particular, writing $D_S(f)=\int_X df\wedge d^cf\wedge S$,
-\[
- 0\le D_S(w)=\int_X w(A^n-B^n)\le (n+1)Vs\delta_j .
-\]
-All integrations by parts here involve bounded model potentials
-with bounded complex Hessian at fixed positive time. They follow
-also by smooth local regularization of the potentials, which
-converges in $W^{2,p}$ for every finite $p$.
-We have $D_S(h_s)\le Cs$ by the curvature bound above and
-$\|h_s\|_\infty\le Cs$. Hence
-\[
- \left|\int_X h_s(B^n-A^n)\right|
- \le D_S(h_s)^{1/2}D_S(w)^{1/2}\le Cs\sqrt{\delta_j}.
-\]
-For the twist we also need $D_S(u)\le Cs$. Indeed, setting
-$z=(u+v)/2$, we have $-u\le-2z$, $A\wedge S\le 2^n\omega_z^n$,
-and
-\[
- D_S(u)\le\int_X(-u)A\wedge S
- \le 2^{n+1}\int_X(-z)\omega_z^n\le Cs
-\]
-by the energy formula and concavity of $E$. Since $\omega=A-dd^cu$,
-\[
- \int_X w\,\omega\wedge S
- \le\int_X w\,A\wedge S+D_S(w)^{1/2}D_S(u)^{1/2}
- \le Cs(\delta_j+\sqrt{\delta_j}).
-\]
-This bounds \eqref{mix:diff} by the same order. The constants
-in these comparisons are independent of $s,j,k$.
-
-At fixed $s$, let $k\to\infty$. The Monge--Amp\`ere measures converge
-weakly and $Q_\theta$ converges by $d_1$ convergence
-\cite[Corollary~5.7]{Dar}, \cite[Proposition~4.4]{BDL}.
-After division by $s$, the errors therefore tend to zero with $j$,
-uniformly in $s\ge1$. On the non-Archimedean side the model
-measures converge weakly by \cite[Lemma~5.0.3]{MW} and $f_L$ is
-continuous. For the twist write $[\theta]$ as a difference of
-K\"ahler classes. For each such class $\gamma$, keep $(\gamma,0)$
-fixed in the infimum defining the mixed pairing \cite[(4.4.1)]{MP}.
-This is allowed by monotonicity since zero is itself a relatively
-K\"ahler model potential on the product.
-
-Explicitly, for any relatively K\"ahler model majorants
-$g_1,\ldots,g_n$ of $\phi$, \cite[Corollary~4.3.7]{MP} gives
-$\sup(\phi_j-g_i)\to\sup(\phi-g_i)\le0$, even for a decreasing net.
-Thus for rational $\epsilon>0$ we eventually have
-$\phi_j\le g_i+\epsilon$ for all $i$. By monotonicity,
-\[
- (\gamma,0)\cdot(\alpha,\phi)^n
- \le\lim_j(\gamma,0)\cdot(\alpha,\phi_j)^n
- \le(\gamma,0)\cdot\prod_{i=1}^n(\alpha,g_i+\epsilon).
-\]
-Let $\epsilon\downarrow0$ by continuity of model intersections,
-then take the infimum over the $g_i$. This gives the needed case
-of \cite[Lemma~4.4.1]{MP}.
-The two model calculations now give \eqref{mix:measure}
-and \eqref{mix:twist}.
-\end{proof}
+\noindent The proofs of Lemmas~\ref{app:extension}, \ref{app:lift}, and \ref{mix:slope} are given in Appendix~\ref{appB:lifts}.
 
 \subsection{Maximality at finite slope and the entropy inequality}
 
@@ -1466,6 +1024,12 @@ $B_Y\phi\le B_Yg_m=g_m$. Thus
  \le \frac{H_\alpha(\phi)+1}{m}.
 \]
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig3_barycentric_vertex.pdf}
+\caption{Equivariant barycentric redistribution in Lemma~\ref{app:vertex}. On a face of the dual complex $\Delta(Y_m)$ of a functorial $T$-equivariant log resolution $Y_m$ of $\mathfrak a_m=\mathcal J(m\mathcal U)$, the operator $B_{Y_m}$ moves the mass of $\mu=\MA_\alpha(\phi)$ directly to the vertices $v_i$ via barycentric weights $b_i v(E_i)$. Because $Y_m$ principalizes $\mathfrak a_m$, we obtain $J_\alpha(\nu_m,\phi)\le (H_\alpha(\phi)+1)/m$ and $\int A\,\dd\nu_m\le H_\alpha(\phi)$ without requiring equivariant models to be cofinal.}\label{fig:barycentric}
+\end{figure}
 
 \begin{corollary}\label{app:envelopes}
 In Lemma~\ref{app:vertex}, after sup normalization,
@@ -1732,70 +1296,9 @@ For a ray $U$ the notation $cU$ in this section means the ray $s\mapsto
 U_{cs}$ for $c>0$. Both $N_T$ and the radial slopes are homogeneous
 under this operation.
 
-\begin{remark}[Recovery using only the ordinary Calabi--Yau equation]
-We detail the recovery and compactness inputs in
-\cite[Theorems~6.1 and 6.17]{AJL} to avoid any need for a prescribed
-weighted density equation. With the entropy convention in
-\cite[(50)]{AJL}, the non-entropy terms are continuous for $d_1$
-and bounded on bounded balls by \cite[Lemmas~6.9--6.12]{AJL}.
-The weighted Monge--Amp\`ere measure is continuous for weak convergence
-of measures under $d_1$ convergence by \cite[Lemma~6.15]{AJL}.
-It lies between $\min v$ and $\max v$ times the ordinary measure
-in the same units, by smooth approximation. Consequently the weighted
-entropy controls ordinary entropy up to scaling and an additive
-constant, as in \cite[Lemma~3.49]{BJT}.
-On each bounded $d_1$ ball the reference $L^1(\omega^n)$ norm is
-bounded by \cite[Theorem~5.5]{Dar}, so the usual sup versus mean
-estimate for $\omega$-psh functions also bounds the supremum.
-Thus \cite[Theorem~2.8]{BDL} gives the stated compactness.
 
-For $u$ of finite entropy write $\omega_u^n=f\omega^n$.
-As in \cite[Lemma~3.1]{BDL}, take smooth positive densities $f_j$
-of the same mass converging in $L^1$ with convergence of the
-integrals of $f_j\log f_j$. Averaging over $T$ retains these properties
-by Jensen's inequality and lower semicontinuity. Solve
-$\omega_{u_j}^n=f_j\omega^n$ with $\sup u_j=\sup u$. Uniqueness
-gives invariance. Compactness and ordinary Monge--Amp\`ere uniqueness
-give $d_1(u_j,u)\to0$. The gradients converge locally in $L^1$:
-in coordinate balls the real Laplacians have locally bounded total
-variation by plurisubharmonicity after adding a fixed potential.
-On smaller balls their Newton potentials have precompact gradients
-in $L^1$ by approximating the locally integrable gradient kernel in
-$L^1$ by smooth kernels. The remaining harmonic parts are locally
-$L^1$ bounded, so interior estimates and distributional convergence
-identify the limit. Hence $v(m_{\omega_{u_j}})$ converges in measure
-by the moment formula and is bounded above and below.
-Also $f_j\log f_j\to f\log f$ in $L^1$ by convergence in measure,
-the common lower bound and convergence of integrals. Multiplying by
-the bounded weights and using the same argument for the term
-$f_j v(m_{\omega_{u_j}})\log v(m_{\omega_{u_j}})$ proves convergence
-of the weighted entropies to that of the limiting weighted measure.
-This gives the required recovery. At infinite entropy lower
-semicontinuity already suffices.
-
-We clarify one dimension convention in the convexity argument.
-The proof of \cite[Theorem~6.1]{AJL} uses convexity on weak segments
-with smooth endpoints from \cite[Theorem~5]{LahConvexity}, where
-\cite[\S2]{LahConvexity} takes $n\ge2$. For a curve take the product
-with a flat elliptic curve of area one, with the product form and
-the torus acting only on the first factor. A weak segment with smooth
-endpoints pulls back to the weak segment between the lifted endpoints.
-Indeed the product total form is the sum of the pulled-back segment
-form and the flat form, so it is positive and its cube vanishes
-by the homogeneous equation on the curve times the strip. Uniqueness
-gives the assertion. Along the segment the weighted functional has
-the same value on both spaces. To see this, use the Chen--Tian
-formula of Section~\ref{sl:section} on the $C^{1,1}$ potentials.
-The volume with divided powers is the curve volume times the flat
-form, the density ratio and moment map pull back, and the reference
-Ricci form pulls back with its moment. Thus the entropy agrees, and
-the energy terms agree by integrating their variations along straight
-segments, or by $d_1$ continuity from smooth potentials. For the
-latter argument the lift preserves smooth path lengths and hence is
-nonexpanding for $d_1$. This gives the required convexity also on
-curves. Approximating the two endpoints by the recovery sequences
-above and using distance convexity and lower semicontinuity gives
-the finite-energy convexity inequality as in \cite[p.~34]{AJL}.
+\begin{remark}[Recovery using only the ordinary Calabi--Yau equation]\label{tr:recovery}
+The recovery-sequence and compactness arguments behind \cite[Theorems~6.1 and 6.17]{AJL}, together with the product lift to a flat elliptic curve that establishes weighted convexity on curves ($n=1$), can be carried out using only the ordinary Calabi--Yau equation. We provide the full details in Appendix~\ref{appC:recovery}.
 \end{remark}
 
 \begin{proposition}\label{tr:transfer}
@@ -1885,13 +1388,574 @@ If the threshold is infinite the first inequality
 already gives the formula.
 \end{proof}
 
-\subsection{The analytic criterion in dimension at least two}\label{tr:analytic}
+\subsection{Analytic coercivity and completion of the main proofs}\label{tr:analytic}
 \begin{proposition}\label{tr:smooth}
 Let $n\ge2$, $v,w>0$ be smooth, and $q=w\ell_{v,w}$. A
 $(v,w)$-extremal metric exists exactly when $\cM_{v,q}$ is coercive
 modulo $G$ on smooth invariant potentials with $E=0$.
 \end{proposition}
-\begin{proof}
+
+The same analytic equivalence holds on curves ($n=1$). When the genus is at least one, uniformization and exponential integrability yield coercivity directly; on $\Pj^1$, the weighted equation becomes a two-point boundary problem on the moment interval, and the one-dimensional Legendre transform gives coercivity. In Appendix~\ref{appD:analytic}, we give a self-contained proof of Proposition~\ref{tr:smooth} in our normalization, with a Bochner--Moser gradient iteration that avoids log-concavity, and then treat the curve case directly.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{intro:main}]
+The analytic equivalence just recalled identifies existence with
+$\sigma_G(F)>0$. By the formula already proved, this is equivalent
+to \eqref{intro:test} on positive-norm tests. When the threshold is
+positive the slope inequality also gives nonnegativity on all
+zero-norm tests. Lemma~\ref{intro:norm} gives the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{intro:cscK}]
+For an ordinary extremal metric the Hamiltonian Killing field of its
+scalar curvature generates a compact torus after taking the closure
+of the flow. This torus lies in the reduced group, since the flow is
+Hamiltonian. The scalar curvature is affine in its moment map.
+Apply \cite[Proposition~1.4]{AJL} with this torus and unit weights to
+obtain invariance under a maximal torus containing it. Conjugating
+to $T$ in the connected reduced group preserves $\alpha$, so the
+metric gives the $T$-invariant solution after pullback. Conversely
+an affine function of the moment map has holomorphic Hamiltonian field.
+For $q=\bar R$, suppose the inequality holds. Each orbit ray
+$L^\xi$ has finite ordinary slope, since its derivative is the
+Futaki character evaluated on the generator, up to a fixed factor.
+Proposition~\ref{tr:transfer} implies nonnegativity on each such ray.
+The derivative changes sign under $\xi\mapsto-\xi$, so it vanishes
+on $\tlie$. Since the constant moment already vanishes, this is
+exactly \eqref{intro:balance} for $q=\bar R$. Thus the extremal affine
+function for $v=w=1$ is the constant $\bar R$. Theorem~\ref{intro:main}
+now yields a constant scalar curvature metric.
+
+Conversely the same argument with the trivial torus makes a constant
+scalar curvature metric $T$-invariant after pullback. Its scalar
+curvature gives the constant affine function in \eqref{intro:balance},
+so Theorem~\ref{intro:main} applies.
+\end{proof}
+
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{intro:main} settles the uniform weighted Yau--Tian--Donaldson conjecture across the full K\"ahler cone of any smooth compact connected K\"ahler manifold, with continuous symmetries and smooth positive weights $v,w$. Although we control both slopes and chordal distance, we obtain no effective bound on the algebraic complexity of the approximating models or on their base-change degrees. Several natural geometric and quantitative questions remain open.
+
+\begin{conjecture}[Extension to nef-and-big classes and klt K\"ahler varieties]\label{disc:big_klt}
+Let $X$ be a compact connected K\"ahler variety with klt singularities and let $\alpha\in H^{1,1}(X,\R)$ be a K\"ahler class (or a nef-and-big $(1,1)$-class when $X$ is smooth) invariant under a maximal compact torus $T$ of reduced automorphisms. For smooth positive weights $v,w$ on the moment polytope with $q=w\ell_{v,w}$, we conjecture that the sharp reduced-$d_1$ coercivity threshold equals the infimum of $F_{v,q}(\cX,\cA)/N_T(U)$ over $T$-equivariant K\"ahler test configurations on $X$ (or relatively nef and big equivariant models dominating $X\times\Pj^1$ in the nef-and-big case) with reduced central fiber, and that strict positivity $\sigma_G(\cM_{v,q})>0$ characterizes the existence of a weak $(v,w)$-extremal metric in $\alpha$.
+\end{conjecture}
+
+Much of our argument already points in this direction. Trusiani's special K\"ahler Fujita approximation~\cite{Tru} works for arbitrary big cohomology classes, and both the equivariant barycentric bound (Lemma~\ref{app:vertex}) and complementary-weight transfer (Proposition~\ref{tr:transfer}) rely only on invariant multiplier ideals, functorial resolution, and additivity of weighted slopes. On the analytic side, Boucksom, Jonsson, and Trusiani~\cite{BJT} have built the weighted extremal variational framework on resolutions of singularities. What remains is to extend the transcendental non-Archimedean Calabi--Yau theorem~\cite{MW} and the non-log-concave analytic criterion~\cite{JP} to big classes and singular spaces.
+
+\begin{conjecture}[Continuity of the reduced coercivity threshold on the K\"ahler cone]\label{disc:continuity}
+Fix a smooth compact connected K\"ahler manifold $X$, a maximal compact torus $T\subset\Aut_r(X)$, and smooth positive weights $v,w$ defined on an open neighborhood of the moment polytope $\Delta(\alpha_0)$ of a K\"ahler class $\alpha_0$. As $\alpha$ varies in a neighborhood of $\alpha_0$ inside the K\"ahler cone $\mathcal C_X$, with moment polytopes $\Delta(\alpha)$ normalized continuously near $\Delta(\alpha_0)$, we conjecture that the reduced coercivity threshold $\alpha\mapsto\sigma_G(\alpha;v,w)$ is continuous.
+\end{conjecture}
+
+Openness of the existence locus $\{\sigma_G>0\}$ is known under weight perturbations in a fixed class~\cite{DJL} and for ordinary extremal metrics under deformations of the K\"ahler class. When $\sigma_G\le 0$, Theorem~\ref{intro:main} writes $\sigma_G(\alpha;v,w)$ as an infimum of quotients $F_{v,q}(\cX,\cA)/N_T(U)$ whose numerators vary continuously on each fixed test configuration. Proving lower semicontinuity across the unstable locus, however, requires uniform control over destabilizing sequences as $\alpha$ moves.
+
+\begin{question}[Attainment of a minimizing ray by a single degeneration]\label{disc:minimizer}
+When the coercivity threshold $\sigma_G(\cM_{v,q})$ is finite---and in particular when $\sigma_G(\cM_{v,q})<0$---compactness in Section~\ref{tr:finish} produces a unit-speed minimizing $T$-invariant geodesic ray $U$ with $\cM_{v,q}^{\rad}(U)=\sigma_G(\cM_{v,q})$. When is such a minimizing direction represented by a single equivariant test configuration (possibly after allowing an irrational torus twist), rather than requiring a genuine limit of configurations?
+\end{question}
+
+Our construction yields a sequence of rescaled equivariant configurations whose slopes approach $\sigma_G(\cM_{v,q})$. A natural test case is a ruled surface, where one can compare the optimal geodesic ray directly with deformations to the normal cone of a section and check whether irrational or non-finitely-generated limits arise.
+
+\begin{question}[Effective complexity bounds and finite test families]\label{disc:complexity}
+Neither the functorial principalization of $\mathcal J(m\mathcal U)$ in Lemma~\ref{app:vertex} nor the unimodular dilation degree $d$ in Proposition~\ref{sl:reduction} comes with an effective bound in terms of $(X,\alpha,v,w)$ and $m$. Can uniform weighted stability in a fixed real K\"ahler class be detected by a bounded-complexity family of smooth equivariant test configurations, or---on compact subsets of the K\"ahler cone---by finitely many test configurations?
+\end{question}
+
+Even in the unweighted cscK case, bounding the complexity of blowup centers and base-change denominators would make Theorem~\ref{intro:main} an effective stability test and clarify how transcendental thresholds behave under approximation by rational K\"ahler classes.
+
+\appendix
+
+\section{Smooth-ray units, curvature pushforward, and boundary regularity}\label{appA:smooth}
+
+Here we establish the boundary $C^{1,1}$ Dirichlet regularity of $U_s-P_s$, verify the weighted Chen--Tian identity in dimension one, and carry out the curvature pushforward used in Section~\ref{sl:section}.
+
+We give the boundary argument for this regularity, following
+\cite[pp.~12--13]{CTW2}. On $M_0=p^{-1}(\{|\tau|\le1\})$ the
+boundary is Levi-flat, locally given by $\operatorname{Re}\log\tau=0$.
+For the potential relative to $\Omega$ the boundary datum is
+$-2\pi\Phi$. Choose a smooth radial cutoff $0\le\chi\le1$ on the
+base supported in a collar of the circle and equal to one near it.
+Extend $h_0=-2\pi(\chi\circ p)\Phi$ by zero. On that collar the
+vertical restriction of $\Omega+dd^c h_0$ is a convex combination
+of $\Omega_\tau$ and $\omega$, hence uniformly positive. Thus
+\[
+ h_0+C(|p|^2-1)
+\]
+is a smooth strictly $\Omega$-psh extension for $C$ sufficiently
+large. Indeed the added form controls the transverse direction on
+the collar and is semipositive elsewhere, where the original form
+is $\Omega$. By \cite[Corollary~1.3]{CTW1} there is a unique
+$C^{1,1}$ solution $h$ of the homogeneous Dirichlet problem with
+$\Omega+dd^c h\ge0$ and these boundary values (the potential in
+the $i\partial\bar\partial$ convention is $h/\pi$).
+Uniqueness gives invariance. In the punctured product chart
+$2\pi\Phi+h$ induces the compatible weak geodesic from zero by
+\cite[Lemma~4.6 and Remark~4.7]{SD}. In particular the bound
+on the complex Hessian holds across the central fiber itself.
+
+We recall the curvature computation of \cite[Lemmas~9--11]{Lah}.
+For a form $\beta$ with moment map $m_\beta$ and a second equivariant
+form $(\theta,m_\theta)$ put
+\[
+ L_v(\beta,\theta)=v(m_\beta)\theta\wedge\beta^{[m-1]}
+    +\langle dv(m_\beta),m_\theta\rangle\beta^{[m]}.
+\]
+This is the first variation of $v(m_\beta)\beta^{[m]}$ in that pair.
+Use the primitives $I_f,I_v^\theta$ vanishing at zero with differentials
+$\int_X\dot\varphi f(m_{\beta})\beta^{[n]}$ and
+$\int_X\dot\varphi L_v(\beta,\theta)$,
+respectively \cite[Definition~6.2]{AJL}. The Chen--Tian identity
+\cite[Theorem~5]{Lah} reads
+\[
+ \mathfrak M_{v,q}=
+ \int_X\log(\beta^n/\omega^n)v(m_{\beta})
+                       \beta^{[n]}
+ -2 I_v^{\rho_\omega}+I_q .
+\]
+The Ricci moment in these formulas is $\frac12\Delta_\beta m_\beta$
+componentwise \cite[Lemma~5]{Lah}. To check the identity also in
+dimension one, put $l=\log(\beta^n/\omega^n)$ and $a=v(m_\beta)$.
+Then $\dot l=-\Delta_\beta\dot\varphi$ and the variation of
+$a\beta^{[n]}$ is $\operatorname{div}_\beta(a\nabla\dot\varphi)\beta^{[n]}$.
+After integration by parts the entropy variation pairs $\dot\varphi$
+with
+\[
+ -\Delta_\beta a-a\Delta_\beta l+\langle da,dl\rangle_\beta .
+\]
+Now $dD^c l=-2(\rho_\beta-\rho_\omega)$ and
+$D^c l(\xi)=-2(m_{\rho_\beta}^\xi-m_{\rho_\omega}^\xi)$.
+Subtracting twice the twisted energy therefore leaves
+$-\Delta_\beta a-a\Scal(\beta)-\langle dv(m_\beta),\Delta_\beta m_\beta\rangle
+=-\Scal_v(\beta)$ by the chain rule, as required.
+
+Choose a circle-invariant form $\sigma$ on $\Pj^1$ with $\rho_\sigma=\sigma$ and
+$\int\sigma=4\pi$. In the entropy integral replace the logarithm by
+\[
+ \Psi=\log\frac{\Omega^{n+1}}{\widehat\omega^n\wedge p^*\sigma}.
+\]
+Thus the full modified functional on the base is
+\[
+ A(\tau)=\int_{\cX_\tau}\Psi\,v(m_\Omega)\Omega_\tau^{[n]}
+         -2I_v^{\rho_\omega}(\Phi_\tau)+I_q(\Phi_\tau),
+ \qquad \Phi_\tau=\Phi|_{\cX_\tau}
+\]
+in the product chart. On the complement of $0$,
+\begin{equation}\label{sl:push}
+ dD^c A=p_*\left[q(m_\Omega)\Omega^{[n+1]}
+              -2L_v(\Omega,\rho_\Omega-p^*\sigma)\right],
+\end{equation}
+with zero $T$-moment on $p^*\sigma$. To see this, first use
+$dD^c I_f(\Phi_\tau)=p_*(f(m_\Omega)\Omega^{[n+1]})$.
+Indeed along $\beta_t=\widehat\omega+t dD^c\Phi$ the derivative in $t$
+of the pushed-forward form is
+$dD^c p_*(\Phi f(m_{\beta_t})\beta_t^{[n]})$.
+This follows by the product rule and fiberwise Stokes, using
+$dm_{\beta_t}^\xi=-\iota_\xi\beta_t$ and
+$\partial_t m_{\beta_t}^\xi=D^c\Phi(\xi)$, as in
+\cite[(33)--(35)]{Lah}. More explicitly,
+$D^c(f(m_{\beta_t}))\wedge\beta_t^{[n]}$ has zero fiber integral,
+since it vanishes on a $\beta_t$-horizontal lift together with
+$2n$ vertical vectors. Such a lift only requires the vertical block
+to be nondegenerate, including at $t=0$. The remaining cross term is
+\[
+ d(f(m_{\beta_t}))\wedge D^c\Phi\wedge\beta_t^{[n]}
+ =\partial_t(f(m_{\beta_t}))\,\beta_t^{[n+1]} .
+\]
+At $t=0$ the top power vanishes.
+Differentiating the identity for $I_v$ with respect to the reference
+pair in direction $(\rho_\omega,m_{\rho_\omega})$ gives the formula for
+$I_v^{\rho_\omega}$. Differentiating instead in $\Phi$ in direction
+$\Psi$ gives the formula for the modified entropy term. These variations
+are local over the punctured base and one may extend the smooth weights
+slightly beyond the polytope. In the latter
+derivative the variation of the equivariant pair is
+$-2(\rho_\Omega-p^*\sigma-\widehat{\rho_\omega})$, including the
+moment, by the Ricci transformation law. This proves \eqref{sl:push}.
+
+The radially symmetric function $A$ is smooth at infinity.
+Since $D^c\log|\tau|=d\arg\tau$ and the inner boundary is clockwise,
+Stokes gives
+\[
+ \int_{|\tau|\ge e^{-s}}dD^c A=2\pi\,\frac{d}{ds}A(e^{-s}).
+\]
+The Green--Riesz step in \cite[p.~22, proof of Lemma~9]{Lah}
+is printed without the angular factor $2\pi$ required here.
+The limit of this integral is the integral on $\cX$
+of the smooth top form in \eqref{sl:push}. For any compact K\"ahler
+$m$-fold we have
+$\int\Scal_v(\beta)\beta^{[m]}=2\int L_v(\beta,\rho_\beta)$
+by the chain rule for $\Delta_\beta v(m_\beta)$ and integration.
+Also $p_*(v(m_\Omega)\Omega^{[n]})$ is the constant
+$\int_X v(m_\omega)\omega^{[n]}$ away from zero.
+Thus $2\pi A(e^{-s})/s$ tends to \eqref{sl:futaki}.
+
+
+\section{Proofs of the normalized lift and mixed-slope formulas}\label{appB:lifts}
+
+Here we record the full proofs of Lemmas~\ref{app:extension}, \ref{app:lift}, and \ref{mix:slope} from Section~\ref{app:normsec}.
+
+\begin{proof}[Proof of Lemma~\ref{app:extension}]
+We give details because a cutoff at $\log|\tau|$ as on p.~46 of
+\cite{MP} would truncate the limiting divisorial values at $-1$.
+Use instead the germ along the central fiber of
+\[
+ V_L=\max\{\mathcal U,L\log|\tau|\},\qquad L=1,2,\ldots .
+\]
+This germ extends to a quasi-psh function on the compact product $P$ with
+$dd^c V_L\ge-\omega_X-b_L\sigma$, where $\omega_X$ is pulled back
+from $X$ and $\sigma$ is a fixed K\"ahler form pulled back from the base.
+Indeed take a further maximum on the unit disc with
+$(L+1)\log|\tau|+C_L$ for $C_L$ large. This changes nothing near zero
+and gives the smooth radial branch near the circle since
+$\mathcal U\le0$. Continue that branch smoothly outside, increasing
+$b_L$ if necessary. Only the germ is used in the ideal below.
+
+Set $\mathfrak b_L=\mathcal J(m V_L)$ with $m=2^L$ and put
+$\mathfrak b_L\mathcal O_Y=\mathcal O_Y(-B_L)$ on a log resolution
+by blowups over zero. The ideal is a unit off zero.
+By \cite[Lemma~4.3]{Tru} with fixed forms $\omega_X,\sigma$
+and coefficients $m,mb_L$, for a fixed positive integer $C$,
+\[
+  (m+C)\alpha_Y+(mb_L+C)[\sigma]_Y-[B_L]\quad\text{is nef}.
+\]
+Here we use $\omega_X+\sigma$ as background. In the squared-logarithm
+convention apply the regularization to $2mV_L$ so its ideal is
+$\mathfrak b_L$. The regularized current has the indicated lower
+bound up to the fixed loss $C(\omega_X+\sigma)$. After pulling back
+and removing its divisor one obtains a positive current with locally
+bounded potentials, which gives nefness. This last implication also
+follows by applying the same regularization to increasing multiples
+of a bounded potential. Their multiplier ideals are trivial, so the
+local logarithms are smooth and one can glue by a regularized maximum
+before dividing by the multiple.
+
+Thus $k_L(v)=-v(\mathfrak b_L)/(m+C)$ is a relatively nef model
+potential. It decreases with $L$, since
+$\mathfrak b_{L+1}\subset\mathfrak b_L^2$ by the ordering of the
+germs and \cite[Theorem~2.6(ii)]{DEL}. On divisorial points the
+estimate used in \eqref{app:mult}, applied to $V_L$, gives
+\[
+ 0\le k_L(v)-\frac{m}{m+C}\max\{\phi(v),-L\}
+       \le\frac{A(v)+1}{m+C}.
+\]
+Consequently the decreasing limit gives exactly the required values.
+It is psh by \cite[Definitions~4.1.2 and 4.3.1]{MP}. Explicitly, on
+each resolution one can perturb $k_L$ uniformly by less than
+$2^{-L-3}$ to a relatively K\"ahler model potential with rational
+vertical coefficients by taking a rational convex combination
+with a relatively K\"ahler perturbation of $\alpha_Y$ by rational
+exceptional divisors. Adding $2^{-L}$ to the result
+keeps the sequence decreasing. The limit is finite at the trivial
+valuation. Uniqueness and comparison on divisorial points follow
+from \cite[Theorem~4.3.8]{MP}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{app:lift}]
+First take a relatively K\"ahler model potential $f_D$ on $Y$.
+Choose $a$ so that $B+a[Y_0]$ is K\"ahler. For this shifted class
+use Section~\ref{sl:section} with smooth reference form $\Omega$,
+smooth ray $\widetilde P_s$ and weak ray
+$\widetilde W_s=\widetilde P_s+h|_{Y_\tau}$ with bounded correction
+$h$. Compatibility gives $\widetilde W^{\NA}=f_D+a$.
+The pushforward formula for $I_1$ in Appendix~\ref{appA:smooth} gives
+$dd^c E(\widetilde P_s)=p_*(\Omega^{n+1})/((n+1)V)$ off zero.
+Integration gives energy slope $E_\alpha(f_D)+a$ for $\widetilde P_s$,
+hence for $\widetilde W_s$ by bounded difference. Now put
+\[
+ P_s=\widetilde P_s-as,\qquad W_s=\widetilde W_s-as .
+\]
+Then $W$ is a weak ray from zero with $W^{\NA}=f_D$, and affinity
+gives $E(W_s)=E(\widetilde W_s)-as=sE_\alpha(f_D)$.
+
+Suppose a weak ray $V'$ satisfies $(V')^{\NA}\le f_D$.
+We spell out the comparison behind \cite[Lemmas~4.4 and 4.6]{BBJ}
+and \cite[Proposition~2.7]{Berman} without a polarization.
+Choose $c$ so that $V'_s-cs$ extends as a psh potential relative
+to $\omega_X$ over zero. In the difference
+$V'_s-P_s=(V'_s-cs)-(\widetilde P_s-(a+c)s)$ the second term
+is locally $-\sum_i(d_i-cb_i)\log|z_i|$ plus a smooth function,
+where $z_i$ defines $E_i$.
+On the model the generic Lelong number of the shifted competitor
+along $E_i$ is at least $-d_i+c b_i$. Adding the divisor
+$D-cY_0$ to its pulled-back positive current therefore leaves a
+positive current by Siu decomposition. Equivalently $V'_s-P_s$
+extends as an $\Omega$-psh function over the central fiber, by
+the local logarithmic expression for $P_s$. Its boundary upper
+limit is at most that of $h$ since $V'_s\le C's$.
+For bounded pluripotential comparison take $b$ to be the maximum
+of the extended competitor and $h-1$. For $0<\delta<1$, put
+$b_\delta=(1-\delta)b-\delta C$ with $-C<\min h$.
+Then $\Omega+dd^c b_\delta\ge\delta\Omega$ and
+$k=\max\{h,b_\delta\}$ agrees with $h$ near the boundary.
+The bounded Bedford--Taylor products for $k$ and $h$ have the
+same total mass, zero, by integrating the difference of their
+top powers by parts with the compactly supported factor $k-h$.
+On $\{b_\delta>h\}$ plurifine locality gives
+$(\Omega+dd^c k)^{n+1}\ge\delta^{n+1}\Omega^{n+1}$.
+This set has zero volume and hence is empty by the submean
+inequality for local psh potentials and continuity of $h$.
+Letting $\delta$ decrease to zero yields $V'_s-P_s\le h$.
+Thus $V'\le W$, proving maximality and independence of $a$.
+In particular any weak ray has finite-energy non-Archimedean
+potential, since each relatively K\"ahler model majorant has energy at least
+the energy slope of that ray and $E_\alpha$ is the infimum of
+these energies \cite[\S1.3.7]{MW}.
+
+We record the strictness used in passing to the limit.
+If $a\ge b$ are finite-energy potentials of equal energy then
+\[
+ 0\le E_\alpha(a)-E_\alpha(b)+\int(b-a)\,d\MA_\alpha(a)\le0 .
+\]
+This is the quasi-distance of $\MA_\alpha(a)$ from $\MA_\alpha(b)$
+by \cite[Proposition~2.3.5 and Theorem~5.1.2]{MW}. Hence $a,b$
+differ by a constant by \cite[Theorem~B]{MW}, and that constant
+is zero.
+
+Start with a decreasing net of relatively K\"ahler model potentials
+defining $\psi$. Its energies decrease to $E_\alpha(\psi)$.
+Indeed for any relatively K\"ahler model majorant $f$ and
+$\epsilon>0$ the net is eventually below $f+\epsilon$ by compactness.
+The same argument in each variable gives continuity of the mixed
+pairing for K\"ahler background classes along decreasing nets by
+monotonicity, the infimum in \cite[(4.4.1)]{MP} and continuity
+under constant translations.
+
+Select increasing indices with energies
+approaching the infimum. Approximate the selected functions from
+above by relatively K\"ahler model potentials with rational vertical
+divisors within $2^{-j-2}$ and add $2^{-j}$. This preserves decrease
+and energy convergence. The pointwise limit
+is at least $\psi$ and has the same energy, hence equals $\psi$ by
+strictness. This selection does not require countable cofinality.
+
+For each $j$ subtract the corresponding base shift $a_js$ from
+the ray constructed on the K\"ahler total space. The resulting rays
+$W^j$ are ordered by the model comparison. At each $s$
+the formula for the $d_1$ distance of ordered potentials
+\cite[Corollary~4.14, (46)]{Dar} makes them Cauchy with limit $W_s$
+of energy $sE_\alpha(\psi)$. The limit is the decreasing psh limit
+on each slice, by $d_1$ convergence in $L^1$. It is a weak ray by
+continuity of weak segments in the endpoints. By order,
+$W^{\NA}\le\psi_j$ for every $j$, while the finite-energy observation
+above gives $E_\alpha(W^{\NA})\ge E_\alpha(\psi)$.
+Strictness proves $W^{\NA}=\psi$. Every competitor is bounded by
+each $W^j$, proving maximality and the remaining assertions.
+In particular $W(\psi+c)_s=W(\psi)_s+cs$ since this translation
+identifies the two families of competitors.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{mix:slope}]
+We prove the cases of the mixed slope formula
+\cite[Theorem~5.3.4]{MP} that we need, including the test with
+zero background class. For the polarized case compare
+\cite[Theorem~4.1]{Li} and \cite[Lemma~5.20]{BJ}. We use the smooth curvature on the model
+directly, without a size restriction on $L$.
+
+\emph{Model calculation.}
+First take $\phi=f_D$ with $\alpha_Y+D$ relatively K\"ahler on
+a smooth model $Y$. We may add a multiple of $Y_0$ to make the
+class K\"ahler. This adds a linear function to the ray, with no
+effect on \eqref{mix:measure}. Adding $cs$ adds
+$cnV^{-1}[\theta]\cdot\alpha^{n-1}$ to both sides of
+\eqref{mix:twist}. We undo each such shift before comparing lifts.
+Write $P_s$ for the compatible smooth ray of
+a K\"ahler representative $\Omega$ as in Section~\ref{sl:section}.
+On the general fibers $\omega_{P_s}=\Omega_\tau$.
+
+Use a common smooth resolution of the models of $D$ and $L$
+with simple normal crossings central support, pulling back all the
+data. If the central fiber there is $\sum b_i E_i$ and the
+pullback of $L$ is $\sum l_i E_i$, then $h_s/s$ is uniformly bounded
+for $s\ge1$ and tends locally uniformly to $l_i/b_i$ near the open
+part of $E_i$ as the fibers approach zero. Indeed, in monomial
+coordinates $s=-\sum b_i\log|z_i|$ and
+$h_s=-\sum l_i\log|z_i|+O(1)$. For any smooth $(n,n)$-form $\Lambda$
+on the resolution it follows that
+\[
+ \lim_{s\to\infty}\int_{X_\tau}(h_s/s)\Lambda
+       =\sum_i l_i\int_{E_i}\Lambda ,
+\]
+where $X_\tau$ denotes the fiber. As in the proof of
+\eqref{sl:defect}, dominate by a smooth volume on the fibers
+and use convergence of the fiber cycles, since the limiting volume
+gives no mass to crossings. Taking $\Lambda=\Omega^n$ gives
+$L\cdot(\alpha_Y+D)^n$, computed upstairs. After division by $V$
+this is the right side of \eqref{mix:measure} by the model measure
+formula \cite[\S1.3]{MW}. Indeed components exceptional over $Y$
+have zero intersection with the pulled-back $n$-th power, and on
+the others $l_i=b_i f_L(v_i)$. Likewise $P_s$ is the analogous logarithm
+for $D$ up to a bounded term. Applying the same calculation to each
+summand yields, with $\theta$ pulled back from $X$,
+\[
+ \lim_{s\to\infty}\frac{VQ_\theta(P_s)}s
+ =[\theta]\cdot D\cdot\sum_{k=0}^{n-1}
+    (\alpha_Y+D)^k\alpha_Y^{n-1-k}
+ =[\theta]\cdot(\alpha_Y+D)^n .
+\]
+Here $[\theta]\cdot\alpha_Y^n=0$.
+
+The change from $P_s$ to the compatible geodesic costs $O(1)$
+before division by $s$ in both calculations. For the first, integrate
+by parts, moving $dd^c$ onto $h_s$. The form $dd^c h_s$ on each fiber
+is bounded above and below by fixed multiples of the restriction
+of a K\"ahler form on the model of $L$ (passing to a K\"ahler
+resolution if needed). Its absolute mixed integrals against $n-1$
+positive factors in $\alpha$ are therefore uniformly bounded by
+cohomology. Use $\|W_s-P_s\|_\infty=O(1)$. For the second use
+$-C\omega\le\theta\le C\omega$ and the difference formula
+\begin{equation}\label{mix:diff}
+ V(Q_\theta(v)-Q_\theta(u))
+ =\int_X(v-u)\,\theta\wedge S,\qquad
+ S=\sum_{i=0}^{n-1}\omega_u^i\wedge\omega_v^{n-1-i}.
+\end{equation}
+This is \cite[(19)]{BDL} in the units specified above.
+
+\emph{Uniform comparison.}
+Apply Lemma~\ref{app:lift} to $\psi=\phi$. Write
+$\phi_j\downarrow\phi$ for the relatively K\"ahler model majorants
+with rational vertical divisors and $W^j=W(\phi_j)$ for their lifts.
+For $s\ge1$ and $k\ge j$ put
+$u=W_s^k$, $v=W_s^j$, $w=v-u\ge0$, and
+$\delta_j=E_\alpha(\phi_j)-E_\alpha(\phi)$.
+Write $A=\omega_u$, $B=\omega_v$, and use $S$ from
+\eqref{mix:diff}. A common linear shift allows $u\le v\le0$
+by linear growth of $W^1$. It leaves the differences unchanged
+and $-E(u),-E(v)\le Cs$. By the energy difference formula,
+\[
+ \int_X w\sum_{i=0}^n A^i\wedge B^{n-i}
+   =(n+1)V(E(v)-E(u))\le(n+1)Vs\delta_j .
+\]
+In particular, writing $D_S(f)=\int_X df\wedge d^cf\wedge S$,
+\[
+ 0\le D_S(w)=\int_X w(A^n-B^n)\le (n+1)Vs\delta_j .
+\]
+All integrations by parts here involve bounded model potentials
+with bounded complex Hessian at fixed positive time. They follow
+also by smooth local regularization of the potentials, which
+converges in $W^{2,p}$ for every finite $p$.
+We have $D_S(h_s)\le Cs$ by the curvature bound above and
+$\|h_s\|_\infty\le Cs$. Hence
+\[
+ \left|\int_X h_s(B^n-A^n)\right|
+ \le D_S(h_s)^{1/2}D_S(w)^{1/2}\le Cs\sqrt{\delta_j}.
+\]
+For the twist we also need $D_S(u)\le Cs$. Indeed, setting
+$z=(u+v)/2$, we have $-u\le-2z$, $A\wedge S\le 2^n\omega_z^n$,
+and
+\[
+ D_S(u)\le\int_X(-u)A\wedge S
+ \le 2^{n+1}\int_X(-z)\omega_z^n\le Cs
+\]
+by the energy formula and concavity of $E$. Since $\omega=A-dd^cu$,
+\[
+ \int_X w\,\omega\wedge S
+ \le\int_X w\,A\wedge S+D_S(w)^{1/2}D_S(u)^{1/2}
+ \le Cs(\delta_j+\sqrt{\delta_j}).
+\]
+This bounds \eqref{mix:diff} by the same order. The constants
+in these comparisons are independent of $s,j,k$.
+
+At fixed $s$, let $k\to\infty$. The Monge--Amp\`ere measures converge
+weakly and $Q_\theta$ converges by $d_1$ convergence
+\cite[Corollary~5.7]{Dar}, \cite[Proposition~4.4]{BDL}.
+After division by $s$, the errors therefore tend to zero with $j$,
+uniformly in $s\ge1$. On the non-Archimedean side the model
+measures converge weakly by \cite[Lemma~5.0.3]{MW} and $f_L$ is
+continuous. For the twist write $[\theta]$ as a difference of
+K\"ahler classes. For each such class $\gamma$, keep $(\gamma,0)$
+fixed in the infimum defining the mixed pairing \cite[(4.4.1)]{MP}.
+This is allowed by monotonicity since zero is itself a relatively
+K\"ahler model potential on the product.
+
+Explicitly, for any relatively K\"ahler model majorants
+$g_1,\ldots,g_n$ of $\phi$, \cite[Corollary~4.3.7]{MP} gives
+$\sup(\phi_j-g_i)\to\sup(\phi-g_i)\le0$, even for a decreasing net.
+Thus for rational $\epsilon>0$ we eventually have
+$\phi_j\le g_i+\epsilon$ for all $i$. By monotonicity,
+\[
+ (\gamma,0)\cdot(\alpha,\phi)^n
+ \le\lim_j(\gamma,0)\cdot(\alpha,\phi_j)^n
+ \le(\gamma,0)\cdot\prod_{i=1}^n(\alpha,g_i+\epsilon).
+\]
+Let $\epsilon\downarrow0$ by continuity of model intersections,
+then take the infimum over the $g_i$. This gives the needed case
+of \cite[Lemma~4.4.1]{MP}.
+The two model calculations now give \eqref{mix:measure}
+and \eqref{mix:twist}.
+\end{proof}
+
+\section{Recovery via the ordinary Calabi--Yau equation and convexity on curves}\label{appC:recovery}
+
+We now give the details behind Remark~\ref{tr:recovery}, showing how the recovery sequences, sublevel compactness, and curve convexity used in Section~\ref{tr:finish} follow from the ordinary Calabi--Yau equation alone.
+
+We detail the recovery and compactness inputs in
+\cite[Theorems~6.1 and 6.17]{AJL} to avoid any need for a prescribed
+weighted density equation. With the entropy convention in
+\cite[(50)]{AJL}, the non-entropy terms are continuous for $d_1$
+and bounded on bounded balls by \cite[Lemmas~6.9--6.12]{AJL}.
+The weighted Monge--Amp\`ere measure is continuous for weak convergence
+of measures under $d_1$ convergence by \cite[Lemma~6.15]{AJL}.
+It lies between $\min v$ and $\max v$ times the ordinary measure
+in the same units, by smooth approximation. Consequently the weighted
+entropy controls ordinary entropy up to scaling and an additive
+constant, as in \cite[Lemma~3.49]{BJT}.
+On each bounded $d_1$ ball the reference $L^1(\omega^n)$ norm is
+bounded by \cite[Theorem~5.5]{Dar}, so the usual sup versus mean
+estimate for $\omega$-psh functions also bounds the supremum.
+Thus \cite[Theorem~2.8]{BDL} gives the stated compactness.
+
+For $u$ of finite entropy write $\omega_u^n=f\omega^n$.
+As in \cite[Lemma~3.1]{BDL}, take smooth positive densities $f_j$
+of the same mass converging in $L^1$ with convergence of the
+integrals of $f_j\log f_j$. Averaging over $T$ retains these properties
+by Jensen's inequality and lower semicontinuity. Solve
+$\omega_{u_j}^n=f_j\omega^n$ with $\sup u_j=\sup u$. Uniqueness
+gives invariance. Compactness and ordinary Monge--Amp\`ere uniqueness
+give $d_1(u_j,u)\to0$. The gradients converge locally in $L^1$:
+in coordinate balls the real Laplacians have locally bounded total
+variation by plurisubharmonicity after adding a fixed potential.
+On smaller balls their Newton potentials have precompact gradients
+in $L^1$ by approximating the locally integrable gradient kernel in
+$L^1$ by smooth kernels. The remaining harmonic parts are locally
+$L^1$ bounded, so interior estimates and distributional convergence
+identify the limit. Hence $v(m_{\omega_{u_j}})$ converges in measure
+by the moment formula and is bounded above and below.
+Also $f_j\log f_j\to f\log f$ in $L^1$ by convergence in measure,
+the common lower bound and convergence of integrals. Multiplying by
+the bounded weights and using the same argument for the term
+$f_j v(m_{\omega_{u_j}})\log v(m_{\omega_{u_j}})$ proves convergence
+of the weighted entropies to that of the limiting weighted measure.
+This gives the required recovery. At infinite entropy lower
+semicontinuity already suffices.
+
+We clarify one dimension convention in the convexity argument.
+The proof of \cite[Theorem~6.1]{AJL} uses convexity on weak segments
+with smooth endpoints from \cite[Theorem~5]{LahConvexity}, where
+\cite[\S2]{LahConvexity} takes $n\ge2$. For a curve take the product
+with a flat elliptic curve of area one, with the product form and
+the torus acting only on the first factor. A weak segment with smooth
+endpoints pulls back to the weak segment between the lifted endpoints.
+Indeed the product total form is the sum of the pulled-back segment
+form and the flat form, so it is positive and its cube vanishes
+by the homogeneous equation on the curve times the strip. Uniqueness
+gives the assertion. Along the segment the weighted functional has
+the same value on both spaces. To see this, use the Chen--Tian
+formula of Appendix~\ref{appA:smooth} on the $C^{1,1}$ potentials.
+The volume with divided powers is the curve volume times the flat
+form, the density ratio and moment map pull back, and the reference
+Ricci form pulls back with its moment. Thus the entropy agrees, and
+the energy terms agree by integrating their variations along straight
+segments, or by $d_1$ continuity from smooth potentials. For the
+latter argument the lift preserves smooth path lengths and hence is
+nonexpanding for $d_1$. This gives the required convexity also on
+curves. Approximating the two endpoints by the recovery sequences
+above and using distance convexity and lower semicontinuity gives
+the finite-energy convexity inequality as in \cite[p.~34]{AJL}.
+
+\section{The analytic coercivity criterion in dimension at least two and on curves}\label{appD:analytic}
+
+We now give a self-contained proof of Proposition~\ref{tr:smooth} in the normalization of Section~\ref{sec:setup}, without assuming that $v$ is log-concave, and then settle the case of compact Riemann surfaces ($n=1$) directly.
+
+\subsection{Dimension at least two}
+
+\begin{proof}[Proof of Proposition~\ref{tr:smooth}]
 The equivalence is stated in \cite[Theorem~B]{JP}.
 Necessity is \cite[Theorem~1 and Proposition~3.4]{AJL}. For sufficiency
 we follow the continuity path and choice of gauge of \cite[\S\S3--4]{DJL}
@@ -2286,7 +2350,7 @@ throughout $(0,1)$. At $t_*=1$ the twist disappears and we obtain
 $\Scal_v(\beta)=q(m_\beta)$, as asserted.
 \end{proof}
 
-\subsection{The analytic criterion on curves}
+\subsection{The analytic criterion on curves ($n=1$)}
 We treat $n=1$ directly, since some of the Laplacian estimates in
 \cite{DJLI} use $n\ge2$. For genus at least one the reduced torus
 is trivial and the weights are constants. Uniformization supplies
@@ -2298,7 +2362,7 @@ distance by a bounded amount. In the ordinary units,
        -\tfrac{\bar R}{4\pi}J(u).
 \]
 This follows from the ordinary variation in dimension one, or from
-the energy formula in Section~\ref{sl:section}. Here $\bar R\le0$.
+the energy formula in Appendix~\ref{appA:smooth}. Here $\bar R\le0$.
 For $\sup_X u=0$, the uniform exponential integrability of
 normalized K\"ahler potentials gives
 $\int e^{-\epsilon u}\omega/V\le C$ for a fixed $\epsilon>0$.
@@ -2361,131 +2425,109 @@ with $d_1$ length $2\pi\int|g-g_{\rm ref}|\dd x/(b-a)$, by changing
 variables in the length formula. Energy normalization at most doubles
 the distance. This gives the required bound for $d_G$.
 
-\begin{proof}[Conclusion of the proof of Theorem~\ref{intro:main}]
-The analytic equivalence just recalled identifies existence with
-$\sigma_G(F)>0$. By the formula already proved, this is equivalent
-to \eqref{intro:test} on positive-norm tests. When the threshold is
-positive the slope inequality also gives nonnegativity on all
-zero-norm tests. Lemma~\ref{intro:norm} gives the last assertion.
-\end{proof}
-
-\begin{proof}[Proof of Corollary~\ref{intro:cscK}]
-For an ordinary extremal metric the Hamiltonian Killing field of its
-scalar curvature generates a compact torus after taking the closure
-of the flow. This torus lies in the reduced group, since the flow is
-Hamiltonian. The scalar curvature is affine in its moment map.
-Apply \cite[Proposition~1.4]{AJL} with this torus and unit weights to
-obtain invariance under a maximal torus containing it. Conjugating
-to $T$ in the connected reduced group preserves $\alpha$, so the
-metric gives the $T$-invariant solution after pullback. Conversely
-an affine function of the moment map has holomorphic Hamiltonian field.
-For $q=\bar R$, suppose the inequality holds. Each orbit ray
-$L^\xi$ has finite ordinary slope, since its derivative is the
-Futaki character evaluated on the generator, up to a fixed factor.
-Proposition~\ref{tr:transfer} implies nonnegativity on each such ray.
-The derivative changes sign under $\xi\mapsto-\xi$, so it vanishes
-on $\tlie$. Since the constant moment already vanishes, this is
-exactly \eqref{intro:balance} for $q=\bar R$. Thus the extremal affine
-function for $v=w=1$ is the constant $\bar R$. Theorem~\ref{intro:main}
-now yields a constant scalar curvature metric.
-
-Conversely the same argument with the trivial torus makes a constant
-scalar curvature metric $T$-invariant after pullback. Its scalar
-curvature gives the constant affine function in \eqref{intro:balance},
-so Theorem~\ref{intro:main} applies.
-\end{proof}
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
-\begin{thebibliography}{CTW16}
+\begin{thebibliography}{Tru26a}
 \raggedright
-\bibitem[AJL]{AJL} V. Apostolov, S. Jubert and A. Lahdili, \emph{Weighted K-stability and coercivity with applications to extremal Kähler and Sasaki metrics},
-\href{https://arxiv.org/abs/2104.09709v3}{arXiv:2104.09709v3}.
+\bibitem[AJL]{AJL} V. Apostolov, S. Jubert and A. Lahdili, \emph{Weighted K-stability and coercivity with applications to extremal K\"ahler and Sasaki metrics},
+\href{https://arxiv.org/abs/2104.09709v3}{arXiv:2104.09709v3}
 \bibitem[Ber]{Berman} R. J. Berman,
-\emph{K-polystability of $\mathbb Q$-Fano varieties admitting Kähler--Einstein metrics},
-\href{https://arxiv.org/abs/1205.6214v3}{arXiv:1205.6214v3}.
+\emph{K-polystability of $\mathbb Q$-Fano varieties admitting K\"ahler--Einstein metrics},
+\href{https://arxiv.org/abs/1205.6214v3}{arXiv:1205.6214v3}
 \bibitem[BBJ]{BBJ} R. J. Berman, S. Boucksom and M. Jonsson,
 \emph{A variational approach to the Yau--Tian--Donaldson conjecture},
-\href{https://arxiv.org/abs/1509.04561v3}{arXiv:1509.04561v3}.
+\href{https://arxiv.org/abs/1509.04561v3}{arXiv:1509.04561v3}
 \bibitem[BDL]{BDL} R. J. Berman, T. Darvas and C. H. Lu, \emph{Convexity of the extended K-energy and the large time behaviour of the weak Calabi flow},
-\href{https://arxiv.org/abs/1510.01260v2}{arXiv:1510.01260v2}.
+\href{https://arxiv.org/abs/1510.01260v2}{arXiv:1510.01260v2}
 \bibitem[BM97]{BM97} E. Bierstone and P. D. Milman, \emph{Canonical desingularization in characteristic zero by blowing up the maximum strata of a local invariant},
-\href{https://arxiv.org/abs/alg-geom/9508005v2}{arXiv:alg-geom/9508005v2}.
+\href{https://arxiv.org/abs/alg-geom/9508005v2}{arXiv:alg-geom/9508005v2}
 \bibitem[BM07]{BM} E. Bierstone and P. D. Milman, \emph{Functoriality in resolution of singularities},
-\href{https://arxiv.org/abs/math/0702375v1}{arXiv:math/0702375v1}.
+\href{https://arxiv.org/abs/math/0702375v1}{arXiv:math/0702375v1}
+\bibitem[Bou19]{Bou19} S. Boucksom, \emph{Variational and non-Archimedean aspects of the Yau--Tian--Donaldson conjecture}, in \emph{Proceedings of the International Congress of Mathematicians---Rio de Janeiro 2018}, Vol.~II, World Scientific, 2019, pp.~591--617.
 \bibitem[BFJ15]{BFJ15} S. Boucksom, C. Favre and M. Jonsson,
 \emph{Solution to a non-Archimedean Monge--Amp\`ere equation},
-\href{https://arxiv.org/abs/1201.0188v1}{arXiv:1201.0188v1}.
+\href{https://arxiv.org/abs/1201.0188v1}{arXiv:1201.0188v1}
 \bibitem[BJ23]{BJS} S. Boucksom and M. Jonsson, \emph{Measures of finite energy in pluripotential theory: a synthetic approach},
-\href{https://arxiv.org/abs/2307.01697v1}{arXiv:2307.01697v1}.
+\href{https://arxiv.org/abs/2307.01697v1}{arXiv:2307.01697v1}
 \bibitem[BJ25]{BJ} S. Boucksom and M. Jonsson, \emph{On the Yau--Tian--Donaldson conjecture for weighted cscK metrics},
-\href{https://arxiv.org/abs/2509.15016v1}{arXiv:2509.15016v1}.
-\bibitem[BJT]{BJT} S. Boucksom, M. Jonsson and A. Trusiani, \emph{Weighted extremal Kähler metrics on resolutions of singularities},
-\href{https://arxiv.org/abs/2412.06096v2}{arXiv:2412.06096v2}.
-\bibitem[CC]{CC} X. Chen and J. Cheng, \emph{On the constant scalar curvature Kähler metrics (III) --- General automorphism group},
-\href{https://arxiv.org/abs/1801.05907v1}{arXiv:1801.05907v1}.
-\bibitem[CH]{CH} X. Chen and W. He, \emph{The complex Monge--Amp\`ere equation on compact Kähler manifolds},
-\href{https://arxiv.org/abs/1004.0543v2}{arXiv:1004.0543v2}.
+\href{https://arxiv.org/abs/2509.15016v1}{arXiv:2509.15016v1}
+\bibitem[BJT]{BJT} S. Boucksom, M. Jonsson and A. Trusiani, \emph{Weighted extremal K\"ahler metrics on resolutions of singularities},
+\href{https://arxiv.org/abs/2412.06096v2}{arXiv:2412.06096v2}
+\bibitem[Cal82]{Cal82} E. Calabi, \emph{Extremal K\"ahler metrics}, in \emph{Seminar on Differential Geometry}, Ann.\ of Math.\ Stud.\ \textbf{102}, Princeton Univ.\ Press, 1982, pp.~259--290.
+\bibitem[CC21a]{CC21a} X. Chen and J. Cheng, \emph{On the constant scalar curvature K\"ahler metrics (I)---A priori estimates}, J.\ Amer.\ Math.\ Soc.\ \textbf{34} (2021), 909--936.
+\bibitem[CC21b]{CC21b} X. Chen and J. Cheng, \emph{On the constant scalar curvature K\"ahler metrics (II)---Existence results}, J.\ Amer.\ Math.\ Soc.\ \textbf{34} (2021), 937--1009.
+\bibitem[CC]{CC} X. Chen and J. Cheng, \emph{On the constant scalar curvature K\"ahler metrics (III) --- General automorphism group},
+\href{https://arxiv.org/abs/1801.05907v1}{arXiv:1801.05907v1}
+\bibitem[CDS15]{CDS15} X. Chen, S. Donaldson and S. Sun, \emph{K\"ahler--Einstein metrics on Fano manifolds. I--III}, J.\ Amer.\ Math.\ Soc.\ \textbf{28} (2015), 183--197, 199--234, 235--278.
+\bibitem[CH]{CH} X. Chen and W. He, \emph{The complex Monge--Amp\`ere equation on compact K\"ahler manifolds},
+\href{https://arxiv.org/abs/1004.0543v2}{arXiv:1004.0543v2}
 \bibitem[CTW16]{CTW1} J. Chu, V. Tosatti and B. Weinkove,
-\emph{On the $C^{1,1}$ regularity of geodesics in the space of Kähler metrics},
-\href{https://arxiv.org/abs/1611.02390v3}{arXiv:1611.02390v3}.
+\emph{On the $C^{1,1}$ regularity of geodesics in the space of K\"ahler metrics},
+\href{https://arxiv.org/abs/1611.02390v3}{arXiv:1611.02390v3}
 \bibitem[CTW17]{CTW2} J. Chu, V. Tosatti and B. Weinkove,
 \emph{$C^{1,1}$ regularity for degenerate complex Monge--Amp\`ere equations and geodesic rays},
-\href{https://arxiv.org/abs/1707.03660v2}{arXiv:1707.03660v2}.
+\href{https://arxiv.org/abs/1707.03660v2}{arXiv:1707.03660v2}
 \bibitem[Dar]{Dar} T. Darvas, \emph{The Mabuchi geometry of finite energy classes},
-\href{https://arxiv.org/abs/1409.2072v2}{arXiv:1409.2072v2}.
+\href{https://arxiv.org/abs/1409.2072v2}{arXiv:1409.2072v2}
 \bibitem[DDL]{DDL} T. Darvas, E. Di Nezza and C. H. Lu, \emph{On the singularity type of full mass currents in big cohomology classes},
-\href{https://arxiv.org/abs/1606.01527v3}{arXiv:1606.01527v3}.
-\bibitem[DR]{DR} T. Darvas and Y. A. Rubinstein, \emph{Tian's properness conjectures and Finsler geometry of the space of Kähler metrics},
-\href{https://arxiv.org/abs/1506.07129v2}{arXiv:1506.07129v2}.
+\href{https://arxiv.org/abs/1606.01527v3}{arXiv:1606.01527v3}
+\bibitem[DR]{DR} T. Darvas and Y. A. Rubinstein, \emph{Tian's properness conjectures and Finsler geometry of the space of K\"ahler metrics},
+\href{https://arxiv.org/abs/1506.07129v2}{arXiv:1506.07129v2}
 \bibitem[DZ]{DZ} T. Darvas and K. Zhang, \emph{A YTD correspondence for constant scalar curvature metrics},
-\href{https://arxiv.org/abs/2509.15173}{arXiv:2509.15173}.
+\href{https://arxiv.org/abs/2509.15173}{arXiv:2509.15173}
 \bibitem[DEL]{DEL} J.-P. Demailly, L. Ein and R. Lazarsfeld,
 \emph{A subadditivity property of multiplier ideals},
-\href{https://arxiv.org/abs/math/0002035v2}{arXiv:math/0002035v2}.
+\href{https://arxiv.org/abs/math/0002035v2}{arXiv:math/0002035v2}
+\bibitem[DR17]{DR17} R. Dervan and J. Ross, \emph{K-stability for K\"ahler manifolds}, Math.\ Res.\ Lett.\ \textbf{24} (2017), 689--739.
 \bibitem[DJL24]{DJLI} E. Di Nezza, S. Jubert and A. Lahdili, \emph{Weighted cscK metrics (I): a priori estimates},
-\href{https://arxiv.org/abs/2407.09929v2}{arXiv:2407.09929v2}.
+\href{https://arxiv.org/abs/2407.09929v2}{arXiv:2407.09929v2}
 \bibitem[DJL25]{DJL} E. Di Nezza, S. Jubert and A. Lahdili, \emph{Weighted cscK metric (II): the continuity method},
-\href{https://arxiv.org/abs/2503.22183v2}{arXiv:2503.22183v2}.
+\href{https://arxiv.org/abs/2503.22183v2}{arXiv:2503.22183v2}
 \bibitem[DTT]{DTT} E. Di Nezza, S. Trapani and A. Trusiani,
 \emph{Convexity of the Mabuchi functional in big cohomology classes},
-\href{https://arxiv.org/abs/2410.08984v2}{arXiv:2410.08984v2}.
+\href{https://arxiv.org/abs/2410.08984v2}{arXiv:2410.08984v2}
+\bibitem[Don02]{Don02} S. K. Donaldson, \emph{Scalar curvature and stability of toric varieties}, J.\ Differential Geom.\ \textbf{62} (2002), 289--349.
 \bibitem[HPPS]{HPPS} C. Haase, A. Paffenholz, L. C. Piechnik and F. Santos, \emph{Existence of unimodular triangulations---positive results},
-\href{https://arxiv.org/abs/1405.1687v3}{arXiv:1405.1687v3}.
+\href{https://arxiv.org/abs/1405.1687v3}{arXiv:1405.1687v3}
 \bibitem[HL]{HL} J. Han and Y. Liu, \emph{On the existence of weighted-cscK metrics},
-\href{https://arxiv.org/abs/2406.10939v3}{arXiv:2406.10939v3}.
+\href{https://arxiv.org/abs/2406.10939v3}{arXiv:2406.10939v3}
 \bibitem[JP]{JP} S. Jubert and C.-M. Pan, \emph{Extremal Sasaki manifolds and weighted K-stability},
-\href{https://arxiv.org/abs/2610.10216v1}{arXiv:2610.10216v1}.
-\bibitem[Lah18]{Lah} A. Lahdili, \emph{Kähler metrics with constant weighted scalar curvature and weighted K-stability},
-\href{https://arxiv.org/abs/1808.07811v4}{arXiv:1808.07811v4}.
+\href{https://arxiv.org/abs/2610.10216v1}{arXiv:2610.10216v1}
+\bibitem[Lah18]{Lah} A. Lahdili, \emph{K\"ahler metrics with constant weighted scalar curvature and weighted K-stability},
+\href{https://arxiv.org/abs/1808.07811v4}{arXiv:1808.07811v4}
 \bibitem[Lah20]{LahConvexity} A. Lahdili,
 \emph{Convexity of the weighted Mabuchi functional and the uniqueness of weighted extremal metrics},
-\href{https://arxiv.org/abs/2007.01345v1}{arXiv:2007.01345v1}.
+\href{https://arxiv.org/abs/2007.01345v1}{arXiv:2007.01345v1}
 \bibitem[Li]{Li} C. Li, \emph{Geodesic rays and stability in the cscK problem},
-\href{https://arxiv.org/abs/2001.01366v4}{arXiv:2001.01366v4}.
+\href{https://arxiv.org/abs/2001.01366v4}{arXiv:2001.01366v4}
 \bibitem[Liu]{Liu} J. Liu, \emph{Disproof of the Yau--Tian--Donaldson conjecture},
-\href{https://arxiv.org/abs/2608.19301}{arXiv:2608.19301}.
+\href{https://arxiv.org/abs/2608.19301}{arXiv:2608.19301}
 \bibitem[MP]{MP} P. Mesquita-Piccione, \emph{A non-Archimedean theory of complex spaces and the cscK problem},
-\href{https://arxiv.org/abs/2409.06221v2}{arXiv:2409.06221v2}.
-\bibitem[MW]{MW} P. Mesquita-Piccione and D. Witt Nyström, \emph{A transcendental non-Archimedean Calabi--Yau theorem with applications to the cscK problem},
-\href{https://arxiv.org/abs/2509.09442v1}{arXiv:2509.09442v1}.
-\bibitem[SD]{SD} Z. Sjöström Dyrefelt, \emph{K-semistability of cscK manifolds with transcendental cohomology class},
-\href{https://arxiv.org/abs/1601.07659v2}{arXiv:1601.07659v2}.
+\href{https://arxiv.org/abs/2409.06221v2}{arXiv:2409.06221v2}
+\bibitem[MW]{MW} P. Mesquita-Piccione and D. Witt Nystr\"om, \emph{A transcendental non-Archimedean Calabi--Yau theorem with applications to the cscK problem},
+\href{https://arxiv.org/abs/2509.09442v1}{arXiv:2509.09442v1}
+\bibitem[SD]{SD} Z. Sj\"ostr\"om Dyrefelt, \emph{K-semistability of cscK manifolds with transcendental cohomology class},
+\href{https://arxiv.org/abs/1601.07659v2}{arXiv:1601.07659v2}
+\bibitem[Sz\'e14]{Sze14} G. Sz\'ekelyhidi, \emph{An Introduction to Extremal K\"ahler Metrics}, Grad.\ Stud.\ Math.\ \textbf{152}, Amer.\ Math.\ Soc., 2014.
+\bibitem[Tia97]{Tia97} G. Tian, \emph{K\"ahler--Einstein metrics with positive scalar curvature}, Invent.\ Math.\ \textbf{130} (1997), 1--37.
+\bibitem[Tia15]{Tia15} G. Tian, \emph{K-stability and K\"ahler--Einstein metrics}, Comm.\ Pure Appl.\ Math.\ \textbf{68} (2015), 1085--1156.
 \bibitem[Tos16]{TosattiNakamaye} V. Tosatti,
 \emph{Nakamaye's theorem on complex manifolds},
-\href{https://arxiv.org/abs/1603.00319v4}{arXiv:1603.00319v4}.
+\href{https://arxiv.org/abs/1603.00319v4}{arXiv:1603.00319v4}
 \bibitem[Tos26]{TosattiMorse} V. Tosatti,
-\emph{Transcendental Morse inequality on Kähler manifolds},
-\href{https://arxiv.org/abs/2608.30153v3}{arXiv:2608.30153v3}.
+\emph{Transcendental Morse inequality on K\"ahler manifolds},
+\href{https://arxiv.org/abs/2608.30153v3}{arXiv:2608.30153v3}
 \bibitem[Tru26a]{TruPolarized} A. Trusiani, with an appendix by S. Boucksom,
 \emph{A solution to the Yau--Tian--Donaldson conjecture through special Fujita approximations},
-\href{https://arxiv.org/abs/2605.30063v3}{arXiv:2605.30063v3}.
+\href{https://arxiv.org/abs/2605.30063v3}{arXiv:2605.30063v3}
 \bibitem[Tru26b]{Tru} A. Trusiani, \emph{On the transcendental Yau--Tian--Donaldson conjecture},
-\href{https://arxiv.org/abs/2609.31089v2}{arXiv:2609.31089v2}.
+\href{https://arxiv.org/abs/2609.31089v2}{arXiv:2609.31089v2}
 \bibitem[Vu]{Vu} D.-V. Vu,
 \emph{Derivative of volumes of big cohomology classes},
-\href{https://arxiv.org/abs/2307.15909v1}{arXiv:2307.15909v1}.
+\href{https://arxiv.org/abs/2307.15909v1}{arXiv:2307.15909v1}
+\bibitem[Yau93]{Yau93} S.-T. Yau, \emph{Open problems in geometry}, in \emph{Differential Geometry: Partial Differential Equations on Manifolds}, Proc.\ Sympos.\ Pure Math.\ \textbf{54}, Part~1, Amer.\ Math.\ Soc., 1993, pp.~1--28.
 \end{thebibliography}
 
 \end{document}

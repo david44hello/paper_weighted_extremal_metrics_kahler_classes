@@ -1,14 +1,15 @@
-# Uniform Stability Decides Which Kähler Classes Carry Weighted Extremal Metrics
+# The Uniform Weighted Yau–Tian–Donaldson Conjecture Holds for All Real Kähler Classes on Compact Manifolds
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-26)  
+**Version:** `v3` (2026-12-29)  
 **Permanent record:** https://mathpreprints.org/HVSQF.DQGGK  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25665584  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25649159
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25747769  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25649159  
+**Hexagon Math:** https://hexagonmath.org/2612.08806
 
 ## Abstract
 
-We prove, for arbitrary smooth positive weights, that a real Kähler class on a compact connected Kähler manifold of positive dimension contains a weighted extremal metric if and only if it is uniformly stable relative to a fixed maximal compact torus of reduced automorphisms. Stability means that one positive constant bounds the weighted Donaldson–Futaki invariant from below by the reduced norm on all test configurations that are smooth and Kähler, dominate the product, have reduced simple normal crossing central fiber, and carry the action of that torus. The class need not come from a projective embedding, and the manifold may have symmetries. The result includes Calabi's extremal metrics and metrics of constant scalar curvature. We also show that the optimal coercivity coefficient of the weighted Mabuchi functional, for the reduced d₁ distance, is the infimum of the corresponding slope quotients. The main new step is an equivariant approximation. Given an invariant weak geodesic ray from zero, normalized to have zero energy and of finite ordinary Mabuchi slope, we move the mass of its non-Archimedean Monge–Ampère measure to the vertices of one equivariant resolution for each positive integer m. The dual energy gap between the new measure and the potential of the ray is at most (1+H)/m, where H is the entropy of the original measure. One sequence of positively time-rescaled configuration rays then recovers the slopes for all smooth balanced pairs of weights with positive first weight.
+We prove the uniform weighted Yau–Tian–Donaldson conjecture for every real Kähler class on a compact connected Kähler manifold of positive dimension. Earlier results required either a polarized class or no continuous symmetries; we remove both restrictions and allow arbitrary smooth positive weights v, w on the moment polytope. Fix a maximal compact torus T of reduced automorphisms. We show that a real Kähler class admits a (v, w)-extremal metric if and only if a single positive constant bounds the weighted Donaldson–Futaki invariant from below by the reduced d₁-norm, or up to scaling by the reduced J-slope, across all smooth dominating T-equivariant Kähler test configurations with reduced simple normal crossing central fiber. Calabi's extremal metrics appear as a special case, and taking v = 1 with constant scalar average yields the constant scalar curvature criterion without imposing vanishing of the Futaki character in advance. We also identify the reduced-d₁ coercivity threshold with the infimum of these slope quotients over positive-norm configurations. The proof combines equivariant barycentric vertex approximation with complementary-weight transfer.
 
 ## Lean 4 Verification
 
@@ -16,14 +17,15 @@ Lean 4 and nanoda 0.4.32 checked the proofs, and `lake comparator` compared ten 
 
 Lean 4 source: https://github.com/david44hello/paper_weighted_extremal_metrics_kahler_classes/tree/main/lean
 
-Theorem numbers as in version 2 of the paper.
+Theorem numbers as in version 3 of the paper.
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_weighted_extremal_metrics_kahler_classes/
 
 ## Contents
 
-- `paper/weighted_extremal_metrics_kahler_classes_v2.pdf`: the paper (v2, 29 pages).
-- `paper/weighted_extremal_metrics_kahler_classes_v2.tex`: its LaTeX source.
+- `paper/weighted_extremal_metrics_kahler_classes_v3.pdf`: the paper (v3, 34 pages).
+- `paper/weighted_extremal_metrics_kahler_classes_v3.tex`: its LaTeX source.
+- `paper/fig1_kahler_weight_phase.pdf, paper/fig2_sharp_threshold_cone.pdf, paper/fig3_barycentric_vertex.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
@@ -32,7 +34,7 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0 (see [`LICENSE-APACHE`](LICENSE-APACHE)). Files under `lean/WeightedYTD/Library/` are shortened copies from public libraries and keep the notices of their authors.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
